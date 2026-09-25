@@ -1,308 +1,354 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-GB">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>True Hourly Wage Calculator - Include Commute & Unpaid Time</title>
-    <meta name="description" content="Calculate your real hourly wage including unpaid commute time, lunch breaks, and work prep. Discover what you actually earn per hour worked.">
-    <meta property="og:title" content="True Hourly Wage Calculator - Include Commute & Unpaid Time">
-    <meta property="og:description" content="Calculate your real hourly wage including unpaid commute, lunch breaks, and prep time. Discover what you actually earn per hour.">
-    <meta property="og:url" content="https://myactualrate.com">
-    <meta property="og:image" content="https://myactualrate.com/og-image.jpg">
-    <meta property="og:type" content="website">
-    <meta name="twitter:card" content="summary_large_image">
-    <script type="application/ld+json">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>True Hourly Wage Calculator — Real Rate After Unpaid Time</title>
+<meta name="description" content="Work out your real hourly wage after unpaid commute, lunch breaks and work prep. See how many hours a week you give your job for free, and what that time is worth.">
+<link rel="canonical" href="https://myactualrate.com/">
+<meta property="og:title" content="True Hourly Wage Calculator — Real Rate After Unpaid Time">
+<meta property="og:description" content="Your stated rate divided by the hours you actually give your job. Includes commute, unpaid breaks and work prep.">
+<meta property="og:url" content="https://myactualrate.com/">
+<meta property="og:image" content="https://myactualrate.com/og-image.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="My Actual Rate">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/assets/styles.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
     {
-      "@context": "https://schema.org",
-      "@type": "FAQPage",
-      "mainEntity": [
-        {
-          "@type": "Question",
-          "name": "What is a true hourly wage?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Your true hourly wage (also called real hourly wage or actual hourly rate) is the amount you actually earn per hour when you account for all time spent on work-related activities, not just your paid working hours. This includes unpaid commute time, lunch breaks, getting ready for work, and any other time dedicated to your job."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Why doesn't my employer count commute time as work?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Under federal labor law, employers are generally not required to pay for commute time from home to work. However, this unpaid time still represents hours of your day dedicated to your job. By calculating your true hourly wage, you can see how much this unpaid time actually reduces your effective earnings."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "How accurate is this calculator?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "This calculator provides an estimate based on the information you provide. It accounts for unpaid commute time, lunch breaks, and work preparation time to show your effective hourly rate. The calculation divides your total weekly pay by the total hours you spend on work-related activities each week."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "How much does the average American lose to unpaid time?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "With an average commute of 54 minutes daily and typical unpaid lunch breaks, most American workers spend 10-15 additional hours per week on work-related activities. For someone earning $25/hour working 40 hours per week, this can represent over $10,000 in lost annual earnings."
-          }
-        }
-      ]
+      "@type": "Question",
+      "name": "What is a true hourly wage?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Your true hourly wage is your gross pay divided by all the hours your job takes out of your week, not just the hours you are paid for. The extra hours normally come from commuting, unpaid lunch breaks and time spent getting ready specifically for work. Because the pay stays the same while the hours go up, the resulting rate is always lower than the rate on your contract."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Should commuting time count as work?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Legally it usually does not. In both the UK and the US, ordinary travel between home and a fixed workplace is not counted as working time and is not paid. That does not make it free time, though — it is time committed to the job and unavailable for anything else, which is why including it gives a more honest picture of what you are trading for your pay."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What counts as getting ready for work?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Only the time you would not spend otherwise. Putting on a uniform or professional clothes, packing a work lunch, a commute-driven nursery drop-off, or shaving because the job requires it all count. A shower you would have taken anyway does not. Counting your entire morning routine will overstate the result."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I use this when comparing two job offers?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Run each offer separately with its own commute, then compare the actual rates rather than the advertised salaries. A role paying more but sitting an hour further away frequently produces a lower true hourly wage than a closer job on less money, because the extra unpaid travel is subtracted from your life every working day."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does this calculator account for tax?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Everything here is gross pay, so the figures stay directly comparable with the rate in a job advert or on a contract. Tax, National Insurance and pension contributions are deducted afterwards and depend on personal circumstances this calculator does not ask for."
+      }
     }
-    </script>
-    <link rel="stylesheet" href="styles.css">
+  ]
+}
+</script>
 </head>
 <body>
-    <div class="container">
-        <header>
-            <h1>My Actual Rate</h1>
-            <p class="tagline">Calculate your real hourly wage after unpaid time</p>
-        </header>
 
-        <main>
-            <div class="intro-box">
-                <p class="hook">Your boss says you make <strong>$X/hour</strong>.<br>
-                But after unpaid commute, lunch breaks, and hidden time...<br>
-                <span class="highlight">What do you ACTUALLY make?</span></p>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/">My Actual <span>Rate</span></a>
+    <nav class="site-nav" aria-label="Calculators">
+      <a href="/">True hourly wage</a>
+      <a href="/hourly-to-salary/">Hourly &amp; salary</a>
+      <a href="/pro-rata-salary/">Pro rata</a>
+      <a href="/overtime-pay/">Overtime</a>
+      <a href="/commute-cost/">Commute cost</a>
+      <a href="/pay-rise/">Pay rise</a>
+      <a href="/work-hours-cost/">Cost in hours</a>
+      <a href="/calculators/">All</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <h1>True hourly wage calculator</h1>
+    <p class="standfirst">Your contract divides your pay by the hours you are paid for. This divides it by the hours your job actually costs you.</p>
+
+    <form class="calc" id="calc" novalidate>
+      <fieldset>
+        <legend>Your pay</legend>
+        <div class="grid">
+          <div class="field">
+            <label for="currency">Currency</label>
+            <select id="currency"></select>
+          </div>
+          <div class="field">
+            <label for="pay-type">I am paid</label>
+            <select id="pay-type">
+              <option value="hourly">An hourly rate</option>
+              <option value="annual">An annual salary</option>
+            </select>
+          </div>
+          <div class="field" id="wrap-hourly">
+            <label for="hourly-rate">Hourly rate</label>
+            <div class="affix">
+              <span class="sym" data-sym>£</span>
+              <input type="number" id="hourly-rate" step="0.01" min="0" value="14.50" inputmode="decimal">
             </div>
-
-            <section class="content-section">
-                <h2>Understanding Your True Hourly Wage</h2>
-                <p>Your stated hourly wage doesn't tell the whole story. When you factor in unpaid time—commuting, lunch breaks, getting ready for work—your actual hourly rate is often significantly lower than what your employer advertises.</p>
-
-                <p>According to national transportation statistics, the average American commute is 54 minutes round trip. Combined with unpaid lunch breaks and work preparation time, workers can spend 10-15+ hours per week on work-related activities without compensation.</p>
-
-                <p><strong>This calculator reveals your real hourly wage</strong> by accounting for all time you dedicate to your job, not just the hours you're paid for. The results may surprise you.</p>
-            </section>
-
-            <form id="wage-calculator" class="calculator-form">
-                <div class="form-section">
-                    <h2>Your Salary Information</h2>
-
-                    <div class="input-group">
-                        <label for="currency">Currency:</label>
-                        <select id="currency">
-                            <option value="USD" data-symbol="$" data-commute="54">USD ($) - United States</option>
-                            <option value="GBP" data-symbol="£" data-commute="59">GBP (£) - United Kingdom</option>
-                            <option value="EUR" data-symbol="€" data-commute="51">EUR (€) - European Union</option>
-                            <option value="CAD" data-symbol="C$" data-commute="52">CAD (C$) - Canada</option>
-                            <option value="AUD" data-symbol="A$" data-commute="66">AUD (A$) - Australia</option>
-                            <option value="INR" data-symbol="₹" data-commute="70">INR (₹) - India</option>
-                        </select>
-                    </div>
-
-                    <div class="input-group">
-                        <label for="salary-type">I'm paid:</label>
-                        <select id="salary-type">
-                            <option value="hourly">Hourly</option>
-                            <option value="annual">Annual Salary</option>
-                        </select>
-                    </div>
-
-                    <div class="input-group" id="hourly-input">
-                        <label for="hourly-rate">Hourly Rate:</label>
-                        <div class="input-with-prefix">
-                            <span class="prefix">$</span>
-                            <input type="number" id="hourly-rate" step="0.01" placeholder="25.00">
-                            <span class="suffix">/hour</span>
-                        </div>
-                    </div>
-
-                    <div class="input-group hidden" id="annual-input">
-                        <label for="annual-salary">Annual Salary:</label>
-                        <div class="input-with-prefix">
-                            <span class="prefix">$</span>
-                            <input type="number" id="annual-salary" step="1000" placeholder="52000">
-                            <span class="suffix">/year</span>
-                        </div>
-                    </div>
-
-                    <div class="input-group">
-                        <label for="hours-per-week">Hours worked per week:</label>
-                        <input type="number" id="hours-per-week" value="40" min="1" max="80">
-                    </div>
-
-                    <div class="input-group">
-                        <label for="weeks-per-year">Weeks worked per year:</label>
-                        <input type="number" id="weeks-per-year" value="50" min="1" max="52">
-                        <small class="hint">Most people work 50 weeks (2 weeks vacation)</small>
-                    </div>
-                </div>
-
-                <div class="form-section unpaid-section">
-                    <h2>Unpaid Time</h2>
-
-                    <div class="input-group">
-                        <label for="commute-time">Daily commute (round trip):</label>
-                        <div class="input-with-prefix">
-                            <input type="number" id="commute-time" value="60" min="0" max="300">
-                            <span class="suffix">minutes</span>
-                        </div>
-                        <small class="hint" id="commute-hint">Average commute: 54 minutes</small>
-                    </div>
-
-                    <div class="input-group">
-                        <label for="unpaid-lunch">Unpaid lunch break:</label>
-                        <div class="input-with-prefix">
-                            <input type="number" id="unpaid-lunch" value="30" min="0" max="120">
-                            <span class="suffix">minutes</span>
-                        </div>
-                    </div>
-
-                    <div class="input-group">
-                        <label for="prep-time">Getting ready for work (daily):</label>
-                        <div class="input-with-prefix">
-                            <input type="number" id="prep-time" value="30" min="0" max="120">
-                            <span class="suffix">minutes</span>
-                        </div>
-                        <small class="hint">Time spent ONLY because of work (professional grooming, work clothes, packing work lunch). Don't count normal morning routine.</small>
-                    </div>
-                </div>
-
-                <button type="submit" class="calculate-btn">Calculate My Actual Rate</button>
-            </form>
-
-            <div id="results" class="results hidden">
-                <div class="comparison-box">
-                    <div class="comparison-card lie">
-                        <div class="card-header">
-                            <h3>Stated Hourly Rate</h3>
-                        </div>
-                        <div class="big-number" id="official-rate">$25.00</div>
-                        <p class="subtitle">per hour</p>
-                    </div>
-
-                    <div class="vs-divider">
-                        <span>VS</span>
-                    </div>
-
-                    <div class="comparison-card truth">
-                        <div class="card-header">
-                            <h3>Actual Hourly Rate</h3>
-                        </div>
-                        <div class="big-number" id="actual-rate">$14.37</div>
-                        <p class="subtitle">per hour</p>
-                    </div>
-                </div>
-
-                <div class="impact-stats">
-                    <div class="stat-card">
-                        <div class="stat-value" id="percent-lost">42.5%</div>
-                        <div class="stat-label">Less than advertised</div>
-                    </div>
-                    <div class="stat-card">
-                        <div class="stat-value" id="hours-unpaid">15.5</div>
-                        <div class="stat-label">Unpaid hours/week</div>
-                    </div>
-                    <div class="stat-card">
-                        <div class="stat-value" id="yearly-lost">$11,375</div>
-                        <div class="stat-label">Lost annually</div>
-                    </div>
-                </div>
-
-                <div class="reality-check">
-                    <h3>The Reality:</h3>
-                    <p id="reality-text">You spend <strong>55.5 hours per week</strong> on work-related activities, but only get paid for <strong>40 hours</strong>. That's <strong>15.5 hours of FREE LABOR</strong> every week.</p>
-                </div>
-
-                <div class="time-cost-section">
-                    <h3>What Does This Really Cost in Your Time?</h3>
-                    <p class="time-cost-intro">See how many hours of your ACTUAL work time any purchase requires:</p>
-                    <div class="time-cost-calculator">
-                        <div class="input-with-prefix">
-                            <span class="prefix">$</span>
-                            <input type="number" id="purchase-price" placeholder="50.00" step="0.01" min="0">
-                        </div>
-                        <span class="equals">=</span>
-                        <div class="time-cost-result">
-                            <span id="work-hours" class="work-hours-value">--</span>
-                            <span class="work-hours-label">hours of your real work time</span>
-                        </div>
-                    </div>
-                    <div class="time-cost-examples">
-                        <p class="example-item"><strong>$5 coffee</strong> = <span id="coffee-hours">--</span> minutes</p>
-                        <p class="example-item"><strong>$100 dinner</strong> = <span id="dinner-hours">--</span> hours</p>
-                        <p class="example-item"><strong>$1,000 expense</strong> = <span id="expense-hours">--</span> hours</p>
-                    </div>
-                </div>
-
-                <div class="share-section">
-                    <h3>Share Your Truth:</h3>
-                    <div class="share-buttons">
-                        <button class="share-btn twitter" id="share-twitter">
-                            Share on Twitter
-                        </button>
-                        <button class="share-btn linkedin" id="share-linkedin">
-                            Share on LinkedIn
-                        </button>
-                        <button class="share-btn reddit" id="share-reddit">
-                            Share on Reddit
-                        </button>
-                        <button class="share-btn copy" id="copy-results">
-                            Copy Results
-                        </button>
-                    </div>
-                </div>
-
-                <button class="recalculate-btn" id="recalculate">Calculate Again</button>
+          </div>
+          <div class="field" id="wrap-annual" hidden>
+            <label for="annual-salary">Annual salary</label>
+            <div class="affix">
+              <span class="sym" data-sym>£</span>
+              <input type="number" id="annual-salary" step="100" min="0" value="30000" inputmode="decimal">
             </div>
+          </div>
+        </div>
+      </fieldset>
 
-            <section class="faq-section">
-                <h2>Frequently Asked Questions</h2>
+      <fieldset>
+        <legend>Your paid hours</legend>
+        <div class="grid">
+          <div class="field">
+            <label for="hours-week">Paid hours per week</label>
+            <input type="number" id="hours-week" step="0.5" min="1" max="100" value="37.5">
+          </div>
+          <div class="field">
+            <label for="days-week">Days you travel in</label>
+            <input type="number" id="days-week" step="1" min="1" max="7" value="5">
+            <span class="hint">Count only the days you commute. Home-working days add no travel.</span>
+          </div>
+          <div class="field">
+            <label for="weeks-year">Paid weeks per year</label>
+            <input type="number" id="weeks-year" step="1" min="1" max="52" value="52">
+            <span class="hint">Use 52 if your holiday is paid, which it normally is.</span>
+          </div>
+        </div>
+      </fieldset>
 
-                <div class="faq-item">
-                    <h3>What is a true hourly wage?</h3>
-                    <p>Your true hourly wage (also called real hourly wage or actual hourly rate) is the amount you actually earn per hour when you account for all time spent on work-related activities, not just your paid working hours. This includes unpaid commute time, lunch breaks, getting ready for work, and any other time dedicated to your job.</p>
-                </div>
-
-                <div class="faq-item">
-                    <h3>Why doesn't my employer count commute time as work?</h3>
-                    <p>Under federal labor law, employers are generally not required to pay for commute time from home to work. However, this unpaid time still represents hours of your day dedicated to your job. By calculating your true hourly wage, you can see how much this unpaid time actually reduces your effective earnings.</p>
-                </div>
-
-                <div class="faq-item">
-                    <h3>How accurate is this calculator?</h3>
-                    <p>This calculator provides an estimate based on the information you provide. It accounts for unpaid commute time, lunch breaks, and work preparation time to show your effective hourly rate. The calculation divides your total weekly pay by the total hours you spend on work-related activities each week.</p>
-                </div>
-
-                <div class="faq-item">
-                    <h3>What should I include in "getting ready for work" time?</h3>
-                    <p>Include time spent showering, getting dressed in work-appropriate clothing, preparing and packing lunch, dropping off children at daycare, and any other morning preparation specifically required for your job. The average worker spends 30-45 minutes daily on work-related preparation.</p>
-                </div>
-
-                <div class="faq-item">
-                    <h3>How much does the average American lose to unpaid time?</h3>
-                    <p>With an average commute of 54 minutes daily and typical unpaid lunch breaks, most American workers spend 10-15 additional hours per week on work-related activities. For someone earning $25/hour working 40 hours per week, this can represent over $10,000 in lost annual earnings.</p>
-                </div>
-
-                <div class="faq-item">
-                    <h3>Should I use this information in salary negotiations?</h3>
-                    <p>Understanding your true hourly wage can inform your salary negotiations, especially when comparing job offers. A higher-paying job with a long commute might actually result in a lower real hourly rate than a closer job with slightly less pay. Consider total time commitment when evaluating opportunities.</p>
-                </div>
-
-                <div class="faq-item">
-                    <h3>What's the difference between hourly rate and annual salary calculations?</h3>
-                    <p>This calculator handles both hourly and salaried workers. For salaried employees, we divide your annual salary by your total working hours per year to get your stated hourly rate, then calculate your actual rate including unpaid time. The methodology is the same—we're showing what you really earn per hour of your time.</p>
-                </div>
-            </section>
-        </main>
-
-        <footer>
-            <p class="disclaimer">This calculator provides estimates based on user inputs. Calculations account for time spent on work-related activities including commute, unpaid breaks, and preparation time that reduce effective hourly earnings.</p>
-            <div class="methodology">
-                <p><strong>Methodology:</strong> Calculations based on total time commitment (paid hours + unpaid work-related time) divided by gross pay.</p>
-                <p style="margin-top: 10px;"><strong>Data Sources:</strong></p>
-                <ul style="margin-top: 5px; margin-left: 20px; line-height: 1.6;">
-                    <li>US commute data: <a href="https://www.census.gov/topics/employment/commuting.html" target="_blank" rel="noopener">U.S. Census Bureau - Commuting Statistics</a></li>
-                    <li>UK commute data: <a href="https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/employmentandemployeetypes/articles/timetraveltrendsinengland/2013to2022" target="_blank" rel="noopener">Office for National Statistics</a></li>
-                    <li>Labor time research: <a href="https://www.bls.gov/tus/" target="_blank" rel="noopener">Bureau of Labor Statistics - Time Use Survey</a></li>
-                </ul>
-                <p style="margin-top: 10px;"><strong>Last updated:</strong> November 2025 | <strong>Version:</strong> 1.0</p>
+      <fieldset>
+        <legend>Time you are not paid for</legend>
+        <div class="grid">
+          <div class="field">
+            <label for="commute">Daily commute, round trip</label>
+            <div class="affix">
+              <input type="number" id="commute" step="1" min="0" max="400" value="60">
+              <span class="unit">minutes</span>
             </div>
-        </footer>
+            <span class="hint" data-commute-hint></span>
+          </div>
+          <div class="field">
+            <label for="lunch">Unpaid break each day</label>
+            <div class="affix">
+              <input type="number" id="lunch" step="1" min="0" max="240" value="30">
+              <span class="unit">minutes</span>
+            </div>
+            <span class="hint">Only if it is deducted from your paid hours.</span>
+          </div>
+          <div class="field">
+            <label for="prep">Getting ready, each day</label>
+            <div class="affix">
+              <input type="number" id="prep" step="1" min="0" max="240" value="20">
+              <span class="unit">minutes</span>
+            </div>
+            <span class="hint">Only time you would not spend if you did not have this job.</span>
+          </div>
+        </div>
+      </fieldset>
+
+      <button class="btn" type="submit">Calculate my actual rate</button>
+      <p class="error" id="error" hidden role="alert"></p>
+    </form>
+
+    <section class="result" id="result" hidden aria-live="polite">
+      <h2 class="sr-only">Your result</h2>
+      <div class="headline">
+        <span class="big bad" id="out-actual">—</span>
+        <span class="big-label">per hour is what you actually earn<br>against <strong id="out-stated">—</strong> on paper</span>
+      </div>
+
+      <div class="tiles">
+        <div class="tile"><span class="v" id="out-gap">—</span><span class="k">Lower than your stated rate</span></div>
+        <div class="tile"><span class="v" id="out-unpaid-week">—</span><span class="k">Unpaid hours every week</span></div>
+        <div class="tile"><span class="v" id="out-unpaid-year">—</span><span class="k">Unpaid hours a year</span></div>
+        <div class="tile"><span class="v" id="out-value">—</span><span class="k">What that time would be worth at your stated rate</span></div>
+      </div>
+
+      <div class="table-scroll">
+        <table>
+          <caption>Where your week goes</caption>
+          <thead>
+            <tr><th scope="col">Time</th><th scope="col">Per week</th><th scope="col">Per year</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Paid hours</td><td id="t-paid-w">—</td><td id="t-paid-y">—</td></tr>
+            <tr><td>Commuting</td><td id="t-com-w">—</td><td id="t-com-y">—</td></tr>
+            <tr><td>Unpaid breaks</td><td id="t-lun-w">—</td><td id="t-lun-y">—</td></tr>
+            <tr><td>Getting ready</td><td id="t-prep-w">—</td><td id="t-prep-y">—</td></tr>
+            <tr><td><strong>Total given to the job</strong></td><td id="t-tot-w">—</td><td id="t-tot-y">—</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p class="note" id="out-summary"></p>
+      <p class="note">Now price something in that rate with the <a href="/work-hours-cost/">cost in work hours calculator</a> — your actual rate carries across automatically. Or find the annual cash cost of the journey with the <a href="/commute-cost/">commute cost calculator</a>.</p>
+    </section>
+
+    <h2>How the calculation works</h2>
+    <p>The arithmetic is deliberately simple, so you can check it. First your gross weekly pay is established: an hourly rate multiplied by your paid hours, or an annual salary divided by the paid hours you work across the year.</p>
+    <p>Then the unpaid time is added up. Your daily commute, unpaid break and preparation time are summed, multiplied by the number of days you actually travel in, and converted to hours. That figure is added to your paid hours to give the true weekly cost of the job.</p>
+    <p>Finally the same weekly pay is divided by those larger hours. Nothing about your pay has changed — only the honesty of the denominator.</p>
+
+    <h2>Why the gap is usually bigger than people expect</h2>
+    <p>Two things compound. The commute is round trip, so a journey that feels like "half an hour to work" is an hour a day gone, and five hours a week. On top of that, an unpaid half-hour lunch is not a break from the arithmetic: you are at your workplace, unable to be anywhere else, and not being paid for it.</p>
+    <p>Put a 30-minute each-way commute together with an unpaid half-hour lunch on a 37.5-hour week and you have added 7.5 unpaid hours — a full extra working day every week, for nothing. That is why the real rate commonly lands 15 to 25 per cent below the stated one.</p>
+    <p>The figure is at its most useful when you are choosing between jobs, deciding whether a return to the office is worth it, or working out what a shorter commute is actually worth in money. Two or three days a week at home changes this number substantially; try it with your travel days set to two and see.</p>
+
+    <h2>Frequently asked questions</h2>
+    <div class="faq">
+      <details>
+        <summary>What is a true hourly wage?</summary>
+        <p>Your gross pay divided by all the hours your job takes out of your week, not just the hours you are paid for. The extra hours normally come from commuting, unpaid lunch breaks and time spent getting ready specifically for work. Because the pay stays the same while the hours go up, the resulting rate is always lower than the rate on your contract.</p>
+      </details>
+      <details>
+        <summary>Should commuting time count as work?</summary>
+        <p>Legally it usually does not. In both the UK and the US, ordinary travel between home and a fixed workplace is not counted as working time and is not paid. That does not make it free time, though — it is time committed to the job and unavailable for anything else, which is why including it gives a more honest picture of what you are trading for your pay.</p>
+      </details>
+      <details>
+        <summary>What counts as getting ready for work?</summary>
+        <p>Only the time you would not spend otherwise. Putting on a uniform or professional clothes, packing a work lunch, a commute-driven nursery drop-off, or shaving because the job requires it all count. A shower you would have taken anyway does not. Counting your entire morning routine will overstate the result.</p>
+      </details>
+      <details>
+        <summary>How do I use this when comparing two job offers?</summary>
+        <p>Run each offer separately with its own commute, then compare the actual rates rather than the advertised salaries. A role paying more but sitting an hour further away frequently produces a lower true hourly wage than a closer job on less money, because the extra unpaid travel is subtracted from your life every working day.</p>
+      </details>
+      <details>
+        <summary>Does this calculator account for tax?</summary>
+        <p>No. Everything here is gross pay, so the figures stay directly comparable with the rate in a job advert or on a contract. Tax, National Insurance and pension contributions are deducted afterwards and depend on personal circumstances this calculator does not ask for.</p>
+      </details>
     </div>
+  </div>
+</main>
 
-    <script src="script.js"></script>
+<footer class="site-footer">
+  <div class="wrap">
+    <p><strong>Method.</strong> All figures are gross, before tax and deductions. Calculations use the hours and rates you enter; where a default is offered it is labelled and can be overwritten. These are estimates to inform your own thinking, not financial advice.</p>
+    <p><strong>Reference data:</strong></p>
+    <ul>
+      <li>UK commuting times — <a href="https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/employmentandemployeetypes/articles/timetraveltrendsinengland/2013to2022" rel="noopener">Office for National Statistics</a></li>
+      <li>US commuting times — <a href="https://www.census.gov/topics/employment/commuting.html" rel="noopener">US Census Bureau</a></li>
+      <li>Time use research — <a href="https://www.bls.gov/tus/" rel="noopener">Bureau of Labor Statistics</a></li>
+    </ul>
+    <p>Last reviewed September 2026 · Version 2.0 · <a href="/calculators/">All calculators</a></p>
+  </div>
+</footer>
+
+<!-- Cloudflare Web Analytics: paste your token below to start collecting referrer data.
+     Get it from Cloudflare dashboard > Web Analytics > Add a site.
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "YOUR_TOKEN_HERE"}'></script>
+-->
+
+<script src="/assets/site.js"></script>
+<script>
+(function () {
+  'use strict';
+  var form = document.getElementById('calc');
+  var result = document.getElementById('result');
+  var error = document.getElementById('error');
+  var payType = document.getElementById('pay-type');
+
+  function toggleInputs() {
+    var annual = payType.value === 'annual';
+    document.getElementById('wrap-annual').hidden = !annual;
+    document.getElementById('wrap-hourly').hidden = annual;
+  }
+  payType.addEventListener('change', toggleInputs);
+  toggleInputs();
+
+  function fail(msg) {
+    error.textContent = msg;
+    error.hidden = false;
+    result.hidden = true;
+  }
+
+  function compute() {
+    var hoursWeek = MAR.val('hours-week');
+    var daysWeek = MAR.val('days-week');
+    var weeksYear = MAR.val('weeks-year');
+
+    if (!(hoursWeek > 0)) { return fail('Enter how many paid hours you work each week.'); }
+    if (!(daysWeek > 0)) { return fail('Enter how many days a week you travel in.'); }
+    if (!(weeksYear > 0)) { return fail('Enter how many weeks a year you are paid for.'); }
+
+    var stated;
+    if (payType.value === 'annual') {
+      var salary = MAR.val('annual-salary');
+      if (!(salary > 0)) { return fail('Enter your annual salary.'); }
+      stated = salary / (hoursWeek * weeksYear);
+    } else {
+      stated = MAR.val('hourly-rate');
+      if (!(stated > 0)) { return fail('Enter your hourly rate.'); }
+    }
+
+    var commuteH = MAR.valOr('commute', 0) * daysWeek / 60;
+    var lunchH = MAR.valOr('lunch', 0) * daysWeek / 60;
+    var prepH = MAR.valOr('prep', 0) * daysWeek / 60;
+    var unpaidH = commuteH + lunchH + prepH;
+
+    var weeklyPay = stated * hoursWeek;
+    var totalH = hoursWeek + unpaidH;
+    var actual = weeklyPay / totalH;
+    var gapPct = stated > 0 ? (1 - actual / stated) * 100 : 0;
+    var valueOfUnpaid = unpaidH * stated * weeksYear;
+
+    error.hidden = true;
+    result.hidden = false;
+
+    document.getElementById('out-actual').textContent = MAR.money(actual, true);
+    document.getElementById('out-stated').textContent = MAR.money(stated, true);
+    document.getElementById('out-gap').textContent = MAR.num(gapPct, 1) + '%';
+    document.getElementById('out-unpaid-week').textContent = MAR.num(unpaidH, 1);
+    document.getElementById('out-unpaid-year').textContent = MAR.num(unpaidH * weeksYear, 0);
+    document.getElementById('out-value').textContent = MAR.money(valueOfUnpaid);
+
+    function row(id, weekly) {
+      document.getElementById(id + '-w').textContent = MAR.num(weekly, 1);
+      document.getElementById(id + '-y').textContent = MAR.num(weekly * weeksYear, 0);
+    }
+    row('t-paid', hoursWeek);
+    row('t-com', commuteH);
+    row('t-lun', lunchH);
+    row('t-prep', prepH);
+    row('t-tot', totalH);
+
+    document.getElementById('out-summary').textContent =
+      'You give this job ' + MAR.num(totalH, 1) + ' hours a week and are paid for ' +
+      MAR.num(hoursWeek, 1) + '. The other ' + MAR.num(unpaidH, 1) +
+      ' hours are unpaid, which is ' + MAR.num(unpaidH * weeksYear, 0) +
+      ' hours a year — worth ' + MAR.money(valueOfUnpaid) + ' at your stated rate.';
+
+    try {
+      localStorage.setItem('mar.actualRate', String(actual));
+    } catch (e) { /* storage blocked; the other page will just use its own default */ }
+  }
+
+  form.addEventListener('submit', function (ev) { ev.preventDefault(); compute(); });
+  document.addEventListener('mar:currency', function () {
+    if (!result.hidden) { compute(); }
+  });
+}());
+</script>
 </body>
 </html>

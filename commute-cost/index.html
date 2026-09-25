@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Commute Cost Calculator — Annual Cost of Getting to Work</title>
+<meta name="description" content="Work out what commuting really costs you each year in fuel, fares, parking and hours of your life. Supports miles per gallon, litres per 100km, and season tickets.">
+<link rel="canonical" href="https://myactualrate.com/commute-cost/">
+<meta property="og:title" content="Commute Cost Calculator — Annual Cost of Getting to Work">
+<meta property="og:description" content="The annual price of getting to work — fuel, fares, parking, and the hours it takes.">
+<meta property="og:url" content="https://myactualrate.com/commute-cost/">
+<meta property="og:image" content="https://myactualrate.com/og-image.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="My Actual Rate">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/assets/styles.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How do I work out the fuel cost of my commute?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Take your round-trip distance, multiply by the days you travel and the weeks you work to get annual mileage. Divide that by your car's miles per gallon to get gallons used, convert to litres by multiplying by 4.546 for UK gallons, then multiply by the price per litre. This calculator does all of that, and handles litres per 100 kilometres as well."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Should I count my time as a commuting cost?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It is not money leaving your account, so it is shown separately here rather than being mixed into the cash total. But an hour a day of unpaid travel is roughly 230 hours a year, or nearly six working weeks, and valuing it at your hourly rate makes it comparable with the fuel bill. That comparison is usually what changes people's minds about a long commute."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is a season ticket cheaper than paying daily?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Usually yes if you travel most days, and usually not if you work from home two or more days a week. Enter your season ticket price and then compare it against the daily-fare total this calculator produces for your actual travel pattern — hybrid working has made annual tickets a poor deal for a lot of people who still buy them out of habit."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does this include wear, tyres and depreciation?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Only if you add them, via the optional running cost field. Fuel is typically well under half the true cost of driving once servicing, tyres, insurance and depreciation are counted. A figure of around 10 to 15 pence per mile on top of fuel is a common estimate for a mid-range car, and entering it will roughly double the driving total."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/">My Actual <span>Rate</span></a>
+    <nav class="site-nav" aria-label="Calculators">
+      <a href="/">True hourly wage</a>
+      <a href="/hourly-to-salary/">Hourly &amp; salary</a>
+      <a href="/pro-rata-salary/">Pro rata</a>
+      <a href="/overtime-pay/">Overtime</a>
+      <a href="/commute-cost/">Commute cost</a>
+      <a href="/pay-rise/">Pay rise</a>
+      <a href="/work-hours-cost/">Cost in hours</a>
+      <a href="/calculators/">All</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <p class="crumbs"><a href="/calculators/">Calculators</a> → Commute cost</p>
+
+    <h1>Commute cost calculator</h1>
+    <p class="standfirst">What it costs you every year to arrive at work — in fuel, fares, parking, and in hours you are never paid for.</p>
+
+    <form class="calc" id="calc" novalidate>
+      <fieldset>
+        <legend>Your journey</legend>
+        <div class="grid">
+          <div class="field">
+            <label for="currency">Currency</label>
+            <select id="currency"></select>
+          </div>
+          <div class="field">
+            <label for="mode">How you travel</label>
+            <select id="mode">
+              <option value="car">By car</option>
+              <option value="transport">Public transport</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="days-week">Days you travel each week</label>
+            <input type="number" id="days-week" step="0.5" min="0.5" max="7" value="3">
+          </div>
+          <div class="field">
+            <label for="weeks-year">Weeks you work a year</label>
+            <input type="number" id="weeks-year" step="1" min="1" max="52" value="46">
+            <span class="hint">46 allows for holiday and bank holidays.</span>
+          </div>
+        </div>
+      </fieldset>
+
+      <fieldset id="fs-car">
+        <legend>Driving</legend>
+        <div class="grid">
+          <div class="field">
+            <label for="distance">One-way distance</label>
+            <div class="affix">
+              <input type="number" id="distance" step="0.1" min="0" value="12" inputmode="decimal">
+              <span class="unit" id="unit-distance">miles</span>
+            </div>
+            <span class="hint">Door to door, one way. It is doubled for you.</span>
+          </div>
+          <div class="field">
+            <label for="eff-unit">Efficiency measured in</label>
+            <select id="eff-unit">
+              <option value="mpg-uk">Miles per gallon (UK)</option>
+              <option value="mpg-us">Miles per gallon (US)</option>
+              <option value="l100">Litres per 100 km</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="efficiency" id="label-efficiency">Your car's mpg</label>
+            <input type="number" id="efficiency" step="0.1" min="0.1" value="45" inputmode="decimal">
+          </div>
+          <div class="field">
+            <label for="fuel-price" id="label-fuel">Fuel price per litre</label>
+            <div class="affix">
+              <span class="sym" data-sym>£</span>
+              <input type="number" id="fuel-price" step="0.01" min="0" value="1.42" inputmode="decimal">
+            </div>
+          </div>
+          <div class="field">
+            <label for="parking">Parking per day</label>
+            <div class="affix">
+              <span class="sym" data-sym>£</span>
+              <input type="number" id="parking" step="0.5" min="0" value="0" inputmode="decimal">
+            </div>
+          </div>
+          <div class="field">
+            <label for="running" id="label-running">Other running cost per mile</label>
+            <div class="affix">
+              <span class="sym" data-sym>£</span>
+              <input type="number" id="running" step="0.01" min="0" value="0" inputmode="decimal">
+            </div>
+            <span class="hint">Optional. Tyres, servicing, depreciation. Around 0.12 is typical.</span>
+          </div>
+        </div>
+      </fieldset>
+
+      <fieldset id="fs-transport" hidden>
+        <legend>Fares</legend>
+        <div class="grid">
+          <div class="field">
+            <label for="fare-type">You pay</label>
+            <select id="fare-type">
+              <option value="daily">Per day</option>
+              <option value="season">A season ticket</option>
+            </select>
+          </div>
+          <div class="field" id="wrap-fare-daily">
+            <label for="fare-daily">Return fare per day</label>
+            <div class="affix">
+              <span class="sym" data-sym>£</span>
+              <input type="number" id="fare-daily" step="0.1" min="0" value="9.60" inputmode="decimal">
+            </div>
+          </div>
+          <div class="field" id="wrap-fare-season" hidden>
+            <label for="fare-season">Season ticket, per year</label>
+            <div class="affix">
+              <span class="sym" data-sym>£</span>
+              <input type="number" id="fare-season" step="10" min="0" value="1800" inputmode="decimal">
+            </div>
+          </div>
+          <div class="field">
+            <label for="extras">Other travel cost per day</label>
+            <div class="affix">
+              <span class="sym" data-sym>£</span>
+              <input type="number" id="extras" step="0.5" min="0" value="0" inputmode="decimal">
+            </div>
+            <span class="hint">Optional. Station parking, a connecting bus, a taxi at the far end.</span>
+          </div>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Your time</legend>
+        <div class="grid">
+          <div class="field">
+            <label for="minutes">Round trip travel time</label>
+            <div class="affix">
+              <input type="number" id="minutes" step="1" min="0" max="600" value="55">
+              <span class="unit">minutes a day</span>
+            </div>
+          </div>
+          <div class="field">
+            <label for="time-rate">Value an hour of your time at</label>
+            <div class="affix">
+              <span class="sym" data-sym>£</span>
+              <input type="number" id="time-rate" step="0.01" min="0" value="14.50" inputmode="decimal">
+            </div>
+            <span class="hint" id="hint-rate">Your hourly rate is a reasonable starting point.</span>
+          </div>
+        </div>
+      </fieldset>
+
+      <button class="btn" type="submit">Calculate commute cost</button>
+      <p class="error" id="error" hidden role="alert"></p>
+    </form>
+
+    <section class="result" id="result" hidden aria-live="polite">
+      <h2 class="sr-only">Your result</h2>
+      <div class="headline">
+        <span class="big bad" id="out-cash">—</span>
+        <span class="big-label" id="out-cash-label"></span>
+      </div>
+
+      <div class="tiles">
+        <div class="tile"><span class="v" id="out-per-day">—</span><span class="k">Cash cost per working day</span></div>
+        <div class="tile"><span class="v" id="out-hours">—</span><span class="k">Hours a year spent travelling</span></div>
+        <div class="tile"><span class="v" id="out-weeks">—</span><span class="k">Working weeks that time equals</span></div>
+        <div class="tile"><span class="v" id="out-time-value">—</span><span class="k">That time valued at your rate</span></div>
+      </div>
+
+      <div class="table-scroll">
+        <table>
+          <caption>Annual breakdown</caption>
+          <thead>
+            <tr><th scope="col">Cost</th><th scope="col">Per year</th></tr>
+          </thead>
+          <tbody id="breakdown"></tbody>
+        </table>
+      </div>
+
+      <p class="note" id="out-summary"></p>
+      <p class="note">Those travelling hours also drag down what you earn per hour given to the job — the <a href="/">true hourly wage calculator</a> puts a rate on it.</p>
+    </section>
+
+    <h2>How the cost is built up</h2>
+    <p>Everything starts from your annual journey count: days travelled each week multiplied by weeks worked. That number matters more than people expect, because hybrid working has cut it sharply. Three days a week over 46 working weeks is 138 round trips, not the 230 a five-day pattern would give.</p>
+    <p>For driving, the round-trip distance multiplied by those trips gives annual mileage. Fuel used follows from your car's efficiency, with the units handled properly: UK mpg is converted at 4.546 litres to the gallon and priced per litre, US mpg is priced per US gallon as sold, and litres per 100 kilometres is used directly. Parking is charged per day travelled, and the optional running-cost figure is charged per mile.</p>
+    <p>For public transport, a daily fare is multiplied by trips, while a season ticket is taken as a flat annual sum — which is exactly the comparison worth making, since a season ticket bought for a five-day habit is poor value on three days a week.</p>
+
+    <h2>The hours are the bigger number</h2>
+    <p>Fuel is visible and time is not, which is why most people underestimate the second. An hour a day, five days a week, 46 weeks a year comes to 230 hours — close to six full working weeks handed over annually, unpaid, to the act of arriving.</p>
+    <p>That is why the time cost is shown separately rather than folded into the cash total. It is not money leaving your account, and adding the two together would be double counting in some sense. But valuing those hours at your own hourly rate puts the two on the same scale, and the time side is usually the larger of the two by a wide margin.</p>
+    <p>It also makes the trade-offs legible. A job £2,000 a year better paid but twenty minutes further each way costs you roughly 77 extra hours annually. Whether that is worth it is your call — but it should be a calculation, not a guess.</p>
+
+    <h2>Frequently asked questions</h2>
+    <div class="faq">
+      <details>
+        <summary>How do I work out the fuel cost of my commute?</summary>
+        <p>Take your round-trip distance, multiply by the days you travel and the weeks you work to get annual mileage. Divide that by your car's miles per gallon to get gallons used, convert to litres by multiplying by 4.546 for UK gallons, then multiply by the price per litre. This calculator does all of that, and handles litres per 100 kilometres as well.</p>
+      </details>
+      <details>
+        <summary>Should I count my time as a commuting cost?</summary>
+        <p>It is not money leaving your account, so it is shown separately here rather than being mixed into the cash total. But an hour a day of unpaid travel is roughly 230 hours a year, or nearly six working weeks, and valuing it at your hourly rate makes it comparable with the fuel bill. That comparison is usually what changes people's minds about a long commute.</p>
+      </details>
+      <details>
+        <summary>Is a season ticket cheaper than paying daily?</summary>
+        <p>Usually yes if you travel most days, and usually not if you work from home two or more days a week. Enter your season ticket price and then compare it against the daily-fare total this calculator produces for your actual travel pattern — hybrid working has made annual tickets a poor deal for a lot of people who still buy them out of habit.</p>
+      </details>
+      <details>
+        <summary>Does this include wear, tyres and depreciation?</summary>
+        <p>Only if you add them, via the optional running cost field. Fuel is typically well under half the true cost of driving once servicing, tyres, insurance and depreciation are counted. A figure of around 10 to 15 pence per mile on top of fuel is a common estimate for a mid-range car, and entering it will roughly double the driving total.</p>
+      </details>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p><strong>Method.</strong> Annual journeys are days travelled per week multiplied by weeks worked. UK miles per gallon is converted at 4.54609 litres per gallon; US mpg is priced per US gallon directly, and litres per 100 km is used as entered. Time cost is shown separately from cash cost and is not added into the cash total. Estimates only, not financial advice.</p>
+    <p>Last reviewed September 2026 · Version 2.0 · <a href="/calculators/">All calculators</a></p>
+  </div>
+</footer>
+
+<script src="/assets/site.js"></script>
+<script>
+(function () {
+  'use strict';
+  var LITRES_PER_UK_GALLON = 4.54609;
+
+  var form = document.getElementById('calc');
+  var result = document.getElementById('result');
+  var error = document.getElementById('error');
+  var mode = document.getElementById('mode');
+  var effUnit = document.getElementById('eff-unit');
+  var fareType = document.getElementById('fare-type');
+
+  // Prefill the time value from the true hourly wage page if it has been used.
+  try {
+    var stored = localStorage.getItem('mar.actualRate');
+    if (stored && isFinite(Number(stored)) && Number(stored) > 0) {
+      document.getElementById('time-rate').value = Number(stored).toFixed(2);
+      document.getElementById('hint-rate').textContent =
+        'Carried over from your true hourly wage result.';
+    }
+  } catch (e) { /* storage blocked; the default stands */ }
+
+  function toggleMode() {
+    var car = mode.value === 'car';
+    document.getElementById('fs-car').hidden = !car;
+    document.getElementById('fs-transport').hidden = car;
+  }
+
+  function toggleFare() {
+    var season = fareType.value === 'season';
+    document.getElementById('wrap-fare-season').hidden = !season;
+    document.getElementById('wrap-fare-daily').hidden = season;
+  }
+
+  function paintUnits() {
+    var u = effUnit.value;
+    var metric = u === 'l100';
+    document.getElementById('unit-distance').textContent = metric ? 'km' : 'miles';
+    document.getElementById('label-efficiency').textContent =
+      metric ? 'Litres per 100 km' : "Your car's mpg";
+    document.getElementById('label-fuel').textContent =
+      u === 'mpg-us' ? 'Fuel price per US gallon' : 'Fuel price per litre';
+    document.getElementById('label-running').textContent =
+      'Other running cost per ' + (metric ? 'km' : 'mile');
+  }
+
+  mode.addEventListener('change', toggleMode);
+  fareType.addEventListener('change', toggleFare);
+  effUnit.addEventListener('change', paintUnits);
+  toggleMode();
+  toggleFare();
+  paintUnits();
+
+  function fail(msg) {
+    error.textContent = msg;
+    error.hidden = false;
+    result.hidden = true;
+  }
+
+  function row(label, amount) {
+    return '<tr><td>' + label + '</td><td>' + MAR.money(amount) + '</td></tr>';
+  }
+
+  function compute() {
+    var daysWeek = MAR.val('days-week');
+    var weeksYear = MAR.val('weeks-year');
+    if (!(daysWeek > 0)) { return fail('Enter how many days a week you travel in.'); }
+    if (!(weeksYear > 0)) { return fail('Enter how many weeks a year you work.'); }
+
+    var trips = daysWeek * weeksYear;
+    var rows = '';
+    var cash = 0;
+    var summaryBits = [];
+
+    if (mode.value === 'car') {
+      var oneWay = MAR.val('distance');
+      var efficiency = MAR.val('efficiency');
+      var price = MAR.val('fuel-price');
+      if (!(oneWay > 0)) { return fail('Enter your one-way distance.'); }
+      if (!(efficiency > 0)) { return fail("Enter your car's fuel efficiency."); }
+      if (!(price > 0)) { return fail('Enter the fuel price.'); }
+
+      var annualDistance = oneWay * 2 * trips;
+      var fuelCost;
+      if (effUnit.value === 'l100') {
+        fuelCost = (annualDistance / 100) * efficiency * price;
+      } else if (effUnit.value === 'mpg-us') {
+        fuelCost = (annualDistance / efficiency) * price;
+      } else {
+        fuelCost = (annualDistance / efficiency) * LITRES_PER_UK_GALLON * price;
+      }
+      cash += fuelCost;
+      var distUnit = effUnit.value === 'l100' ? 'km' : 'miles';
+      rows += row('Fuel (' + MAR.num(annualDistance, 0) + ' ' + distUnit + ')', fuelCost);
+      summaryBits.push(MAR.num(annualDistance, 0) + ' ' + distUnit + ' a year');
+
+      var parking = MAR.valOr('parking', 0) * trips;
+      if (parking > 0) { cash += parking; rows += row('Parking', parking); }
+
+      var running = MAR.valOr('running', 0) * annualDistance;
+      if (running > 0) { cash += running; rows += row('Other running costs', running); }
+    } else {
+      var fares;
+      if (fareType.value === 'season') {
+        fares = MAR.val('fare-season');
+        if (!(fares >= 0)) { return fail('Enter your season ticket price.'); }
+        rows += row('Season ticket', fares);
+      } else {
+        var daily = MAR.val('fare-daily');
+        if (!(daily >= 0)) { return fail('Enter your daily return fare.'); }
+        fares = daily * trips;
+        rows += row('Fares (' + MAR.num(trips, 0) + ' return trips)', fares);
+      }
+      cash += fares;
+
+      var extras = MAR.valOr('extras', 0) * trips;
+      if (extras > 0) { cash += extras; rows += row('Other travel costs', extras); }
+    }
+
+    rows += '<tr><td><strong>Total cash cost</strong></td><td><strong>' + MAR.money(cash) + '</strong></td></tr>';
+
+    var minutes = MAR.valOr('minutes', 0);
+    var annualHours = minutes * trips / 60;
+    var timeRate = MAR.valOr('time-rate', 0);
+    var timeValue = annualHours * timeRate;
+
+    error.hidden = true;
+    result.hidden = false;
+
+    document.getElementById('out-cash').textContent = MAR.money(cash);
+    document.getElementById('out-cash-label').innerHTML =
+      'a year in cash, across <strong>' + MAR.num(trips, 0) + '</strong> round trips';
+
+    document.getElementById('out-per-day').textContent = MAR.money(cash / trips, true);
+    document.getElementById('out-hours').textContent = MAR.num(annualHours, 0);
+    document.getElementById('out-weeks').textContent = MAR.num(annualHours / 37.5, 1);
+    document.getElementById('out-time-value').textContent = MAR.money(timeValue);
+
+    document.getElementById('breakdown').innerHTML = rows;
+
+    document.getElementById('out-summary').textContent =
+      'You make ' + MAR.num(trips, 0) + ' round trips a year' +
+      (summaryBits.length ? ', covering ' + summaryBits.join(' and ') : '') +
+      '. That is ' + MAR.money(cash) + ' in cash and ' + MAR.num(annualHours, 0) +
+      ' hours — the equivalent of ' + MAR.num(annualHours / 37.5, 1) +
+      ' working weeks, worth ' + MAR.money(timeValue) + ' at the rate you entered.';
+  }
+
+  form.addEventListener('submit', function (ev) { ev.preventDefault(); compute(); });
+  document.addEventListener('mar:currency', function () {
+    var m = MAR.meta();
+    document.getElementById('fuel-price').value = m.fuelPrice;
+    effUnit.value = MAR.code === 'USD' ? 'mpg-us' : (m.distance === 'km' ? 'l100' : 'mpg-uk');
+    paintUnits();
+    if (!result.hidden) { compute(); }
+  });
+}());
+</script>
+</body>
+</html>

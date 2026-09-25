@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hourly to Salary Calculator — Convert Hourly Rate to Annual Pay</title>
+<meta name="description" content="Convert an hourly rate into daily, weekly, monthly and annual pay, or turn an annual salary back into an hourly rate. Free, instant, works in any currency.">
+<link rel="canonical" href="https://myactualrate.com/hourly-to-salary/">
+<meta property="og:title" content="Hourly to Salary Calculator — Convert Hourly Rate to Annual Pay">
+<meta property="og:description" content="Turn an hourly rate into daily, weekly, monthly and annual pay — and back again.">
+<meta property="og:url" content="https://myactualrate.com/hourly-to-salary/">
+<meta property="og:image" content="https://myactualrate.com/og-image.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="My Actual Rate">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/assets/styles.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How do I convert an hourly rate to an annual salary?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Multiply your hourly rate by the hours you work each week, then multiply that by the number of paid weeks in your year. For someone on 15 an hour working 37.5 hours across 52 paid weeks, that is 15 x 37.5 x 52, giving 29,250 a year before tax."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Should I use 52 weeks or 48?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Use 52 if your holiday is paid, which is the case for most employees — you are paid across the whole year including your leave. Use a lower figure only if you genuinely are not paid for time off, as with some casual, seasonal or term-time work, or if you are quoting a contractor rate where unpaid weeks are real."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why does the monthly figure not match my payslip?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Two reasons. This shows gross pay, before income tax, National Insurance, pension and any student loan repayment come off. And a month is not four weeks — it averages about 4.35 — so dividing the annual figure by twelve gives a higher monthly number than multiplying weekly pay by four."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is the 2,080 hour shortcut accurate?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It is a reasonable rule of thumb for a 40-hour week over 52 weeks, and it is where the common advice to double your hourly rate and add three zeros comes from. It misleads anyone not on a 40-hour week — a 37.5-hour UK week is 1,950 hours, which makes the shortcut overstate annual pay by nearly seven per cent."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/">My Actual <span>Rate</span></a>
+    <nav class="site-nav" aria-label="Calculators">
+      <a href="/">True hourly wage</a>
+      <a href="/hourly-to-salary/">Hourly &amp; salary</a>
+      <a href="/pro-rata-salary/">Pro rata</a>
+      <a href="/overtime-pay/">Overtime</a>
+      <a href="/commute-cost/">Commute cost</a>
+      <a href="/pay-rise/">Pay rise</a>
+      <a href="/work-hours-cost/">Cost in hours</a>
+      <a href="/calculators/">All</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <p class="crumbs"><a href="/calculators/">Calculators</a> → Hourly and salary</p>
+
+    <h1>Hourly to salary calculator</h1>
+    <p class="standfirst">Convert an hourly rate into daily, weekly, monthly and annual pay — or work backwards from a salary to find the hourly rate it really represents.</p>
+
+    <form class="calc" id="calc" novalidate>
+      <fieldset>
+        <legend>What you know</legend>
+        <div class="grid">
+          <div class="field">
+            <label for="currency">Currency</label>
+            <select id="currency"></select>
+          </div>
+          <div class="field">
+            <label for="direction">Start from</label>
+            <select id="direction">
+              <option value="hourly">An hourly rate</option>
+              <option value="annual">An annual salary</option>
+            </select>
+          </div>
+          <div class="field" id="wrap-hourly">
+            <label for="hourly-rate">Hourly rate</label>
+            <div class="affix">
+              <span class="sym" data-sym>£</span>
+              <input type="number" id="hourly-rate" step="0.01" min="0" value="15.00" inputmode="decimal">
+            </div>
+          </div>
+          <div class="field" id="wrap-annual" hidden>
+            <label for="annual-salary">Annual salary</label>
+            <div class="affix">
+              <span class="sym" data-sym>£</span>
+              <input type="number" id="annual-salary" step="100" min="0" value="29250" inputmode="decimal">
+            </div>
+          </div>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Your working pattern</legend>
+        <div class="grid">
+          <div class="field">
+            <label for="hours-week">Hours per week</label>
+            <input type="number" id="hours-week" step="0.5" min="1" max="100" value="37.5">
+            <span class="hint">37.5 is the common UK full-time week; 40 is standard in the US.</span>
+          </div>
+          <div class="field">
+            <label for="days-week">Days per week</label>
+            <input type="number" id="days-week" step="1" min="1" max="7" value="5">
+            <span class="hint">Used only for the daily figure.</span>
+          </div>
+          <div class="field">
+            <label for="weeks-year">Paid weeks per year</label>
+            <input type="number" id="weeks-year" step="1" min="1" max="52" value="52">
+            <span class="hint">Keep 52 if your holiday is paid.</span>
+          </div>
+        </div>
+      </fieldset>
+
+      <button class="btn" type="submit">Convert</button>
+      <p class="error" id="error" hidden role="alert"></p>
+    </form>
+
+    <section class="result" id="result" hidden aria-live="polite">
+      <h2 class="sr-only">Your result</h2>
+      <div class="headline">
+        <span class="big" id="out-head">—</span>
+        <span class="big-label" id="out-head-label"></span>
+      </div>
+
+      <div class="table-scroll">
+        <table>
+          <caption>The same pay, expressed every way</caption>
+          <thead>
+            <tr><th scope="col">Period</th><th scope="col">Gross pay</th><th scope="col">Hours</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Per hour</td><td id="p-hour">—</td><td>1</td></tr>
+            <tr><td>Per day</td><td id="p-day">—</td><td id="h-day">—</td></tr>
+            <tr><td>Per week</td><td id="p-week">—</td><td id="h-week">—</td></tr>
+            <tr><td>Per month</td><td id="p-month">—</td><td id="h-month">—</td></tr>
+            <tr><td><strong>Per year</strong></td><td id="p-year">—</td><td id="h-year">—</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p class="note" id="out-summary"></p>
+      <p class="note">This is what you are paid for. To see what you actually earn per hour given to the job, run the <a href="/">true hourly wage calculator</a>.</p>
+    </section>
+
+    <h2>The conversion, step by step</h2>
+    <p>Going from an hourly rate to a salary takes two multiplications. Your rate times your weekly hours gives gross weekly pay; that times your paid weeks gives the annual figure. Someone on £15 an hour over a 37.5-hour week and 52 paid weeks earns £562.50 a week and £29,250 a year.</p>
+    <p>Going the other way, divide. The annual salary divided by the total hours you work in a year — weekly hours times paid weeks — gives the hourly rate. This is the number worth knowing when a job is advertised as a salary but you want to compare it against hourly work.</p>
+    <p>The monthly figure always comes from dividing the annual by twelve, never from multiplying the weekly by four. A calendar month averages about 4.35 weeks, so the four-week shortcut understates monthly pay by roughly eight per cent.</p>
+
+    <h2>Where the common shortcuts go wrong</h2>
+    <p>The best-known trick is to double your hourly rate and add three zeros: £15 an hour becomes "about £30,000". It works because 40 hours over 52 weeks is 2,080 hours, close enough to 2,000 for mental arithmetic.</p>
+    <p>It quietly assumes a 40-hour week, though. On the 37.5-hour week that most UK full-time contracts specify, the annual total is 1,950 hours, and the shortcut overstates your pay by nearly seven per cent — around £2,000 on a £30,000 salary. Anyone part-time, on a compressed week, or working shifts should ignore it entirely.</p>
+    <p>The other trap is paid weeks. Employees are paid across all 52 weeks, holiday included, so 52 is correct. Contractors, seasonal staff and term-time workers are not, and using 52 for them inflates the annual figure by exactly the weeks they do not get paid for.</p>
+
+    <h2>Frequently asked questions</h2>
+    <div class="faq">
+      <details>
+        <summary>How do I convert an hourly rate to an annual salary?</summary>
+        <p>Multiply your hourly rate by the hours you work each week, then multiply that by the number of paid weeks in your year. For someone on £15 an hour working 37.5 hours across 52 paid weeks, that is 15 × 37.5 × 52, giving £29,250 a year before tax.</p>
+      </details>
+      <details>
+        <summary>Should I use 52 weeks or 48?</summary>
+        <p>Use 52 if your holiday is paid, which is the case for most employees — you are paid across the whole year including your leave. Use a lower figure only if you genuinely are not paid for time off, as with some casual, seasonal or term-time work, or if you are quoting a contractor rate where unpaid weeks are real.</p>
+      </details>
+      <details>
+        <summary>Why does the monthly figure not match my payslip?</summary>
+        <p>Two reasons. This shows gross pay, before income tax, National Insurance, pension and any student loan repayment come off. And a month is not four weeks — it averages about 4.35 — so dividing the annual figure by twelve gives a higher monthly number than multiplying weekly pay by four.</p>
+      </details>
+      <details>
+        <summary>Is the 2,080 hour shortcut accurate?</summary>
+        <p>It is a reasonable rule of thumb for a 40-hour week over 52 weeks, and it is where the common advice to double your hourly rate and add three zeros comes from. It misleads anyone not on a 40-hour week — a 37.5-hour UK week is 1,950 hours, which makes the shortcut overstate annual pay by nearly seven per cent.</p>
+      </details>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p><strong>Method.</strong> All figures are gross, before tax and deductions. Monthly pay is the annual figure divided by twelve. These are estimates to inform your own thinking, not financial advice.</p>
+    <p>Last reviewed September 2026 · Version 2.0 · <a href="/calculators/">All calculators</a></p>
+  </div>
+</footer>
+
+<script src="/assets/site.js"></script>
+<script>
+(function () {
+  'use strict';
+  var form = document.getElementById('calc');
+  var result = document.getElementById('result');
+  var error = document.getElementById('error');
+  var direction = document.getElementById('direction');
+
+  function toggleInputs() {
+    var annual = direction.value === 'annual';
+    document.getElementById('wrap-annual').hidden = !annual;
+    document.getElementById('wrap-hourly').hidden = annual;
+  }
+  direction.addEventListener('change', toggleInputs);
+  toggleInputs();
+
+  function fail(msg) {
+    error.textContent = msg;
+    error.hidden = false;
+    result.hidden = true;
+  }
+
+  function compute() {
+    var hoursWeek = MAR.val('hours-week');
+    var daysWeek = MAR.val('days-week');
+    var weeksYear = MAR.val('weeks-year');
+
+    if (!(hoursWeek > 0)) { return fail('Enter how many hours you work each week.'); }
+    if (!(daysWeek > 0)) { return fail('Enter how many days a week you work.'); }
+    if (!(weeksYear > 0)) { return fail('Enter how many weeks a year you are paid for.'); }
+
+    var annualHours = hoursWeek * weeksYear;
+    var hourly, annual;
+
+    if (direction.value === 'annual') {
+      annual = MAR.val('annual-salary');
+      if (!(annual > 0)) { return fail('Enter an annual salary.'); }
+      hourly = annual / annualHours;
+    } else {
+      hourly = MAR.val('hourly-rate');
+      if (!(hourly > 0)) { return fail('Enter an hourly rate.'); }
+      annual = hourly * annualHours;
+    }
+
+    var hoursPerDay = hoursWeek / daysWeek;
+    var weekly = hourly * hoursWeek;
+
+    error.hidden = true;
+    result.hidden = false;
+
+    var head = document.getElementById('out-head');
+    var label = document.getElementById('out-head-label');
+    if (direction.value === 'annual') {
+      head.textContent = MAR.money(hourly, true);
+      label.innerHTML = 'per hour, from a salary of <strong>' + MAR.money(annual) + '</strong>';
+    } else {
+      head.textContent = MAR.money(annual);
+      label.innerHTML = 'a year, from <strong>' + MAR.money(hourly, true) + '</strong> an hour';
+    }
+
+    document.getElementById('p-hour').textContent = MAR.money(hourly, true);
+    document.getElementById('p-day').textContent = MAR.money(hourly * hoursPerDay, true);
+    document.getElementById('p-week').textContent = MAR.money(weekly, true);
+    document.getElementById('p-month').textContent = MAR.money(annual / 12);
+    document.getElementById('p-year').textContent = MAR.money(annual);
+
+    document.getElementById('h-day').textContent = MAR.num(hoursPerDay, 1);
+    document.getElementById('h-week').textContent = MAR.num(hoursWeek, 1);
+    document.getElementById('h-month').textContent = MAR.num(annualHours / 12, 1);
+    document.getElementById('h-year').textContent = MAR.num(annualHours, 0);
+
+    document.getElementById('out-summary').textContent =
+      'Based on ' + MAR.num(hoursWeek, 1) + ' hours a week across ' + MAR.num(weeksYear, 0) +
+      ' paid weeks, which is ' + MAR.num(annualHours, 0) + ' hours a year.';
+  }
+
+  form.addEventListener('submit', function (ev) { ev.preventDefault(); compute(); });
+  document.addEventListener('mar:currency', function () {
+    if (!result.hidden) { compute(); }
+  });
+}());
+</script>
+</body>
+</html>

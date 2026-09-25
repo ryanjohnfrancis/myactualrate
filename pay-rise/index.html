@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pay Rise Calculator — Percentage, Monthly Gain and Real Terms</title>
+<meta name="description" content="Work out your pay rise as a percentage, what it adds each month, and whether it is a real increase once inflation is taken off. Works from a new salary or a percentage.">
+<link rel="canonical" href="https://myactualrate.com/pay-rise/">
+<meta property="og:title" content="Pay Rise Calculator — Percentage, Monthly Gain and Real Terms">
+<meta property="og:description" content="Your pay rise as a percentage, per month, and after inflation — the number that decides whether it is a rise at all.">
+<meta property="og:url" content="https://myactualrate.com/pay-rise/">
+<meta property="og:image" content="https://myactualrate.com/og-image.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="My Actual Rate">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/assets/styles.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How do I work out a pay rise as a percentage?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Subtract your old salary from the new one, divide the difference by the old salary, then multiply by 100. Going from 30,000 to 31,200 is a difference of 1,200; divided by 30,000 that is 0.04, so a 4 per cent rise. Always divide by the old figure, never the new one."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is a real terms pay rise?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A real terms rise is what is left after inflation. If prices rise 3 per cent and your pay rises 4 per cent, your buying power has improved by roughly 1 per cent — precisely, 1.04 divided by 1.03, which is 0.97 per cent. If your rise is below inflation, you have taken a real pay cut even though the number on your payslip went up."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why does my rise feel smaller than the percentage suggests?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Because the percentage applies to gross pay, and you only receive the net. Income tax, National Insurance, pension contributions and student loan repayments all take a share of the increase, so a rise of 1,200 a year might add closer to 60 a month to your bank account than 100. If the rise pushes you into a higher tax band, the marginal share taken is larger still."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is a normal pay rise to expect?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Annual increases usually sit somewhere near the prevailing rate of wage growth, and an offer meaningfully below inflation is a real terms cut that is worth challenging. Promotions and job moves are where large increases happen: changing employer has historically produced a bigger jump than staying put, which is why the real terms figure is the one to check before accepting an internal offer."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/">My Actual <span>Rate</span></a>
+    <nav class="site-nav" aria-label="Calculators">
+      <a href="/">True hourly wage</a>
+      <a href="/hourly-to-salary/">Hourly &amp; salary</a>
+      <a href="/pro-rata-salary/">Pro rata</a>
+      <a href="/overtime-pay/">Overtime</a>
+      <a href="/commute-cost/">Commute cost</a>
+      <a href="/pay-rise/">Pay rise</a>
+      <a href="/work-hours-cost/">Cost in hours</a>
+      <a href="/calculators/">All</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <p class="crumbs"><a href="/calculators/">Calculators</a> → Pay rise</p>
+
+    <h1>Pay rise calculator</h1>
+    <p class="standfirst">The percentage, the money per month, and the figure that actually decides whether it was a rise: what is left once inflation has taken its share.</p>
+
+    <form class="calc" id="calc" novalidate>
+      <fieldset>
+        <legend>The offer</legend>
+        <div class="grid">
+          <div class="field">
+            <label for="currency">Currency</label>
+            <select id="currency"></select>
+          </div>
+          <div class="field">
+            <label for="basis">I know</label>
+            <select id="basis">
+              <option value="salary">The new salary</option>
+              <option value="percent">The percentage offered</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="old-salary">Current salary</label>
+            <div class="affix">
+              <span class="sym" data-sym>£</span>
+              <input type="number" id="old-salary" step="100" min="0" value="30000" inputmode="decimal">
+            </div>
+          </div>
+          <div class="field" id="wrap-new">
+            <label for="new-salary">New salary</label>
+            <div class="affix">
+              <span class="sym" data-sym>£</span>
+              <input type="number" id="new-salary" step="100" min="0" value="31200" inputmode="decimal">
+            </div>
+          </div>
+          <div class="field" id="wrap-percent" hidden>
+            <label for="percent">Rise offered</label>
+            <div class="affix">
+              <input type="number" id="percent" step="0.1" value="4" inputmode="decimal">
+              <span class="unit">%</span>
+            </div>
+          </div>
+          <div class="field">
+            <label for="inflation">Inflation rate</label>
+            <div class="affix">
+              <input type="number" id="inflation" step="0.1" min="0" value="3.0" inputmode="decimal">
+              <span class="unit">%</span>
+            </div>
+            <span class="hint">Use the current CPI figure. Set to 0 to ignore inflation.</span>
+          </div>
+        </div>
+      </fieldset>
+
+      <button class="btn" type="submit">Calculate the rise</button>
+      <p class="error" id="error" hidden role="alert"></p>
+    </form>
+
+    <section class="result" id="result" hidden aria-live="polite">
+      <h2 class="sr-only">Your result</h2>
+      <div class="headline">
+        <span class="big" id="out-pct">—</span>
+        <span class="big-label" id="out-pct-label"></span>
+      </div>
+
+      <div class="tiles">
+        <div class="tile"><span class="v" id="out-annual">—</span><span class="k">More per year, gross</span></div>
+        <div class="tile"><span class="v" id="out-monthly">—</span><span class="k">More per month, gross</span></div>
+        <div class="tile"><span class="v" id="out-real-pct">—</span><span class="k">The rise in real terms</span></div>
+        <div class="tile"><span class="v" id="out-real-value">—</span><span class="k">New salary in today's money</span></div>
+      </div>
+
+      <div class="table-scroll">
+        <table>
+          <caption>Before and after</caption>
+          <thead>
+            <tr><th scope="col">Period</th><th scope="col">Now</th><th scope="col">After the rise</th><th scope="col">Difference</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Per year</td><td id="o-year">—</td><td id="n-year">—</td><td id="d-year">—</td></tr>
+            <tr><td>Per month</td><td id="o-month">—</td><td id="n-month">—</td><td id="d-month">—</td></tr>
+            <tr><td>Per week</td><td id="o-week">—</td><td id="n-week">—</td><td id="d-week">—</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p class="note" id="out-verdict"></p>
+      <p class="note">These are gross figures. What lands in your account will be less once tax, National Insurance and pension come off — and if the rise is tied to extra hours, check it against the <a href="/">true hourly wage calculator</a> before accepting.</p>
+    </section>
+
+    <h2>The two calculations that matter</h2>
+    <p>The headline percentage is the easy one: the difference between old and new, divided by the old salary. The common error is dividing by the new figure, which understates every rise. £30,000 to £31,200 is £1,200 over £30,000, or four per cent.</p>
+    <p>The real terms figure is the one worth arguing over. Inflation does not subtract from your rise, it divides into it — a four per cent rise against three per cent inflation leaves 1.04 ÷ 1.03, which is 0.97 per cent, not a clean one per cent. The shortcut of subtracting gets close at low rates and drifts as both numbers grow.</p>
+    <p>Run with inflation set above your rise and the result goes negative. That is the important case: a pay rise that is below inflation is a pay cut wearing a rise's clothing, and it is the most common way real incomes fall without anyone's payslip appearing to shrink.</p>
+
+    <h2>What to do with the number</h2>
+    <p>If the real terms figure is negative, you have a concrete, non-emotional case to put: not "I would like more money" but "this offer reduces my purchasing power by X per cent". That framing is far harder to wave away than a request, and it puts the discussion on arithmetic rather than sentiment.</p>
+    <p>It is also worth knowing the gross-to-net gap before you celebrate. A £1,200 rise is £100 a month on paper, but after income tax, National Insurance, pension contribution and any student loan, the amount actually reaching your account is often little more than half that. Ask what the net change is if the difference matters to your budgeting.</p>
+    <p>And check what is being asked in return. A rise that comes with extra hours, a longer commute or a move back into the office may not be a rise at all once the hours are counted — which is the whole purpose of the true hourly wage calculation.</p>
+
+    <h2>Frequently asked questions</h2>
+    <div class="faq">
+      <details>
+        <summary>How do I work out a pay rise as a percentage?</summary>
+        <p>Subtract your old salary from the new one, divide the difference by the old salary, then multiply by 100. Going from £30,000 to £31,200 is a difference of £1,200; divided by £30,000 that is 0.04, so a 4 per cent rise. Always divide by the old figure, never the new one.</p>
+      </details>
+      <details>
+        <summary>What is a real terms pay rise?</summary>
+        <p>A real terms rise is what is left after inflation. If prices rise 3 per cent and your pay rises 4 per cent, your buying power has improved by roughly 1 per cent — precisely, 1.04 divided by 1.03, which is 0.97 per cent. If your rise is below inflation, you have taken a real pay cut even though the number on your payslip went up.</p>
+      </details>
+      <details>
+        <summary>Why does my rise feel smaller than the percentage suggests?</summary>
+        <p>Because the percentage applies to gross pay, and you only receive the net. Income tax, National Insurance, pension contributions and student loan repayments all take a share of the increase, so a rise of £1,200 a year might add closer to £60 a month to your bank account than £100. If the rise pushes you into a higher tax band, the marginal share taken is larger still.</p>
+      </details>
+      <details>
+        <summary>What is a normal pay rise to expect?</summary>
+        <p>Annual increases usually sit somewhere near the prevailing rate of wage growth, and an offer meaningfully below inflation is a real terms cut that is worth challenging. Promotions and job moves are where large increases happen: changing employer has historically produced a bigger jump than staying put, which is why the real terms figure is the one to check before accepting an internal offer.</p>
+      </details>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p><strong>Method.</strong> The percentage is the increase divided by the current salary. Real terms change is (1 + rise) ÷ (1 + inflation) − 1, which is the correct compounding treatment rather than simple subtraction. All figures are gross, before tax and deductions. Estimates only, not financial advice.</p>
+    <p>Last reviewed September 2026 · Version 2.0 · <a href="/calculators/">All calculators</a></p>
+  </div>
+</footer>
+
+<script src="/assets/site.js"></script>
+<script>
+(function () {
+  'use strict';
+  var form = document.getElementById('calc');
+  var result = document.getElementById('result');
+  var error = document.getElementById('error');
+  var basis = document.getElementById('basis');
+
+  function toggleBasis() {
+    var byPercent = basis.value === 'percent';
+    document.getElementById('wrap-percent').hidden = !byPercent;
+    document.getElementById('wrap-new').hidden = byPercent;
+  }
+  basis.addEventListener('change', toggleBasis);
+  toggleBasis();
+
+  function fail(msg) {
+    error.textContent = msg;
+    error.hidden = false;
+    result.hidden = true;
+  }
+
+  function compute() {
+    var oldSalary = MAR.val('old-salary');
+    if (!(oldSalary > 0)) { return fail('Enter your current salary.'); }
+
+    var newSalary, pct;
+    if (basis.value === 'percent') {
+      pct = MAR.val('percent');
+      if (isNaN(pct)) { return fail('Enter the percentage rise offered.'); }
+      newSalary = oldSalary * (1 + pct / 100);
+    } else {
+      newSalary = MAR.val('new-salary');
+      if (!(newSalary >= 0)) { return fail('Enter the new salary.'); }
+      pct = (newSalary - oldSalary) / oldSalary * 100;
+    }
+
+    var diff = newSalary - oldSalary;
+    var inflation = MAR.valOr('inflation', 0);
+    var realPct = ((1 + pct / 100) / (1 + inflation / 100) - 1) * 100;
+    var realValue = newSalary / (1 + inflation / 100);
+
+    error.hidden = true;
+    result.hidden = false;
+
+    var head = document.getElementById('out-pct');
+    head.textContent = (pct >= 0 ? '+' : '−') + MAR.num(Math.abs(pct), 2) + '%';
+    head.className = 'big ' + (pct >= 0 ? 'good' : 'bad');
+    document.getElementById('out-pct-label').innerHTML =
+      'from <strong>' + MAR.money(oldSalary) + '</strong> to <strong>' + MAR.money(newSalary) + '</strong>';
+
+    document.getElementById('out-annual').textContent = MAR.money(diff);
+    document.getElementById('out-monthly').textContent = MAR.money(diff / 12, true);
+    document.getElementById('out-real-pct').textContent =
+      (realPct >= 0 ? '+' : '−') + MAR.num(Math.abs(realPct), 2) + '%';
+    document.getElementById('out-real-value').textContent = MAR.money(realValue);
+
+    function line(period, divisor) {
+      document.getElementById('o-' + period).textContent = MAR.money(oldSalary / divisor, divisor > 1);
+      document.getElementById('n-' + period).textContent = MAR.money(newSalary / divisor, divisor > 1);
+      document.getElementById('d-' + period).textContent = MAR.money(diff / divisor, divisor > 1);
+    }
+    line('year', 1);
+    line('month', 12);
+    line('week', 52);
+
+    var verdict;
+    if (inflation <= 0) {
+      verdict = 'Inflation is set to zero, so the real terms figure matches the headline percentage.';
+    } else if (realPct > 0.05) {
+      verdict = 'Against inflation of ' + MAR.num(inflation, 1) + '%, this is a genuine rise of ' +
+        MAR.num(realPct, 2) + '% in real terms — your buying power improves.';
+    } else if (realPct < -0.05) {
+      verdict = 'Against inflation of ' + MAR.num(inflation, 1) + '%, this is a real terms pay cut of ' +
+        MAR.num(Math.abs(realPct), 2) + '%. The number on your payslip rises, but it buys less than your current salary does now.';
+    } else {
+      verdict = 'Against inflation of ' + MAR.num(inflation, 1) +
+        '%, this rise almost exactly stands still — you keep pace with prices and gain essentially nothing.';
+    }
+    document.getElementById('out-verdict').textContent = verdict;
+  }
+
+  form.addEventListener('submit', function (ev) { ev.preventDefault(); compute(); });
+  document.addEventListener('mar:currency', function () {
+    if (!result.hidden) { compute(); }
+  });
+}());
+</script>
+</body>
+</html>

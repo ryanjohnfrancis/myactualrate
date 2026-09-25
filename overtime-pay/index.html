@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Overtime Pay Calculator — Time and a Half or Double Time</title>
+<meta name="description" content="Work out overtime pay at time and a half, double time or any multiplier. See your total pay, what overtime adds over a year, and your effective hourly rate.">
+<link rel="canonical" href="https://myactualrate.com/overtime-pay/">
+<meta property="og:title" content="Overtime Pay Calculator — Time and a Half or Double Time">
+<meta property="og:description" content="Overtime pay at any multiplier, plus what it does to your effective hourly rate.">
+<meta property="og:url" content="https://myactualrate.com/overtime-pay/">
+<meta property="og:image" content="https://myactualrate.com/og-image.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="My Actual Rate">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/assets/styles.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How do I calculate time and a half?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Multiply your normal hourly rate by 1.5, then multiply that by the overtime hours worked. On 14 an hour, time and a half is 21 an hour, so six hours of overtime pays 126. Double time is the same method with a multiplier of 2."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is my employer legally required to pay extra for overtime?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "In the UK there is no automatic right to a premium rate. Overtime pay depends on your contract, and an employer may lawfully pay your normal rate for extra hours, provided your average pay does not fall below the National Minimum Wage. In the US, by contrast, non-exempt employees covered by the Fair Labor Standards Act must receive at least time and a half beyond 40 hours in a week."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why does overtime lower my effective hourly rate?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It does not — paid overtime at a premium raises it. The effective rate shown here is total pay divided by total hours, so any multiplier above 1 pulls the average up. What does lower it is unpaid overtime, where the hours increase and the pay does not. If you work extra hours for nothing, the true hourly wage calculator shows the damage."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does overtime get taxed at a higher rate?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Overtime is taxed the same as any other pay, but because it increases your total income it can push part of your earnings into a higher tax band, which makes it feel more heavily taxed. Only the portion above the threshold is affected. All figures on this page are gross, before any deductions."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/">My Actual <span>Rate</span></a>
+    <nav class="site-nav" aria-label="Calculators">
+      <a href="/">True hourly wage</a>
+      <a href="/hourly-to-salary/">Hourly &amp; salary</a>
+      <a href="/pro-rata-salary/">Pro rata</a>
+      <a href="/overtime-pay/">Overtime</a>
+      <a href="/commute-cost/">Commute cost</a>
+      <a href="/pay-rise/">Pay rise</a>
+      <a href="/work-hours-cost/">Cost in hours</a>
+      <a href="/calculators/">All</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <p class="crumbs"><a href="/calculators/">Calculators</a> → Overtime pay</p>
+
+    <h1>Overtime pay calculator</h1>
+    <p class="standfirst">Time and a half, double time, or whatever odd multiplier your contract specifies. See what the extra hours pay, and what they add up to over a year.</p>
+
+    <form class="calc" id="calc" novalidate>
+      <fieldset>
+        <legend>Your normal pay</legend>
+        <div class="grid">
+          <div class="field">
+            <label for="currency">Currency</label>
+            <select id="currency"></select>
+          </div>
+          <div class="field">
+            <label for="rate">Normal hourly rate</label>
+            <div class="affix">
+              <span class="sym" data-sym>£</span>
+              <input type="number" id="rate" step="0.01" min="0" value="14.00" inputmode="decimal">
+            </div>
+          </div>
+          <div class="field">
+            <label for="normal-hours">Normal hours this week</label>
+            <input type="number" id="normal-hours" step="0.5" min="0" max="100" value="37.5">
+          </div>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>The overtime</legend>
+        <div class="grid">
+          <div class="field">
+            <label for="ot-hours">Overtime hours</label>
+            <input type="number" id="ot-hours" step="0.5" min="0" max="100" value="6">
+          </div>
+          <div class="field">
+            <label for="ot-mult">Overtime rate</label>
+            <select id="ot-mult">
+              <option value="1.5">Time and a half (1.5×)</option>
+              <option value="2">Double time (2×)</option>
+              <option value="1.25">Quarter extra (1.25×)</option>
+              <option value="1.33">Time and a third (1.33×)</option>
+              <option value="1">Normal rate (1×)</option>
+              <option value="custom">Something else</option>
+            </select>
+          </div>
+          <div class="field" id="wrap-custom" hidden>
+            <label for="ot-custom">Your multiplier</label>
+            <div class="affix">
+              <input type="number" id="ot-custom" step="0.05" min="0" value="1.75" inputmode="decimal">
+              <span class="unit">×</span>
+            </div>
+          </div>
+          <div class="field">
+            <label for="ot-weeks">Weeks a year you do this</label>
+            <input type="number" id="ot-weeks" step="1" min="0" max="52" value="20">
+            <span class="hint">Used only for the annual projection.</span>
+          </div>
+        </div>
+      </fieldset>
+
+      <button class="btn" type="submit">Calculate overtime pay</button>
+      <p class="error" id="error" hidden role="alert"></p>
+    </form>
+
+    <section class="result" id="result" hidden aria-live="polite">
+      <h2 class="sr-only">Your result</h2>
+      <div class="headline">
+        <span class="big good" id="out-total">—</span>
+        <span class="big-label" id="out-total-label"></span>
+      </div>
+
+      <div class="tiles">
+        <div class="tile"><span class="v" id="out-ot-rate">—</span><span class="k">Your overtime hourly rate</span></div>
+        <div class="tile"><span class="v" id="out-ot-pay">—</span><span class="k">The overtime alone</span></div>
+        <div class="tile"><span class="v" id="out-effective">—</span><span class="k">Effective rate across all hours</span></div>
+        <div class="tile"><span class="v" id="out-annual">—</span><span class="k">Extra a year at this frequency</span></div>
+      </div>
+
+      <div class="table-scroll">
+        <table>
+          <caption>This week's pay</caption>
+          <thead>
+            <tr><th scope="col">Element</th><th scope="col">Hours</th><th scope="col">Rate</th><th scope="col">Pay</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Normal hours</td><td id="r-nh">—</td><td id="r-nr">—</td><td id="r-np">—</td></tr>
+            <tr><td>Overtime</td><td id="r-oh">—</td><td id="r-or">—</td><td id="r-op">—</td></tr>
+            <tr><td><strong>Total</strong></td><td id="r-th">—</td><td id="r-tr">—</td><td id="r-tp">—</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p class="note" id="out-summary"></p>
+      <p class="note">If some of those extra hours are <em>unpaid</em> rather than paid at a premium, the <a href="/">true hourly wage calculator</a> shows what they cost you.</p>
+    </section>
+
+    <h2>How overtime pay is worked out</h2>
+    <p>An overtime multiplier is applied to your normal hourly rate, not to your total pay. Time and a half on £14 an hour gives an overtime rate of £21; six hours at that rate is £126 on top of your normal week.</p>
+    <p>The effective rate is the more revealing figure. Divide total pay by total hours and you get what the whole week averaged out at. Paid overtime at a premium always pulls this above your base rate, and the more overtime you work, the closer the average creeps towards the overtime rate itself.</p>
+    <p>The annual projection simply multiplies one week's overtime pay by the number of weeks you expect to do it. Occasional overtime adds up faster than people assume — six hours at time and a half, twenty weeks a year, is over £2,500 before tax.</p>
+
+    <h2>What you are actually entitled to</h2>
+    <p>There is no general right to premium overtime pay in the UK. Whether you get time and a half, double time, or nothing extra at all is a matter of contract. The only hard floor is the National Minimum Wage: your total pay divided by your total hours must not fall below it, which is what stops unpaid extra hours being used to dilute a minimum-wage rate.</p>
+    <p>The Working Time Regulations cap the average week at 48 hours over a 17-week reference period, though an individual can opt out of that in writing. Rest breaks and daily rest periods still apply regardless.</p>
+    <p>The US position is different and stronger: under the Fair Labor Standards Act, non-exempt employees must be paid at least time and a half for hours beyond 40 in a week, and that cannot be contracted away. If you are working in the US on a 40-hour baseline, set the multiplier to 1.5 as your legal minimum rather than a negotiated perk.</p>
+
+    <h2>Frequently asked questions</h2>
+    <div class="faq">
+      <details>
+        <summary>How do I calculate time and a half?</summary>
+        <p>Multiply your normal hourly rate by 1.5, then multiply that by the overtime hours worked. On £14 an hour, time and a half is £21 an hour, so six hours of overtime pays £126. Double time is the same method with a multiplier of 2.</p>
+      </details>
+      <details>
+        <summary>Is my employer legally required to pay extra for overtime?</summary>
+        <p>In the UK there is no automatic right to a premium rate. Overtime pay depends on your contract, and an employer may lawfully pay your normal rate for extra hours, provided your average pay does not fall below the National Minimum Wage. In the US, by contrast, non-exempt employees covered by the Fair Labor Standards Act must receive at least time and a half beyond 40 hours in a week.</p>
+      </details>
+      <details>
+        <summary>Why does overtime lower my effective hourly rate?</summary>
+        <p>It does not — paid overtime at a premium raises it. The effective rate shown here is total pay divided by total hours, so any multiplier above 1 pulls the average up. What does lower it is unpaid overtime, where the hours increase and the pay does not. If you work extra hours for nothing, the <a href="/">true hourly wage calculator</a> shows the damage.</p>
+      </details>
+      <details>
+        <summary>Does overtime get taxed at a higher rate?</summary>
+        <p>Overtime is taxed the same as any other pay, but because it increases your total income it can push part of your earnings into a higher tax band, which makes it feel more heavily taxed. Only the portion above the threshold is affected. All figures on this page are gross, before any deductions.</p>
+      </details>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p><strong>Method.</strong> Overtime pay is your normal hourly rate multiplied by the chosen multiplier, applied to the overtime hours. The effective rate is total pay divided by total hours. All figures are gross. This is an estimate, not employment law advice — check your contract.</p>
+    <p>Last reviewed September 2026 · Version 2.0 · <a href="/calculators/">All calculators</a></p>
+  </div>
+</footer>
+
+<script src="/assets/site.js"></script>
+<script>
+(function () {
+  'use strict';
+  var form = document.getElementById('calc');
+  var result = document.getElementById('result');
+  var error = document.getElementById('error');
+  var multSel = document.getElementById('ot-mult');
+
+  function toggleCustom() {
+    document.getElementById('wrap-custom').hidden = multSel.value !== 'custom';
+  }
+  multSel.addEventListener('change', toggleCustom);
+  toggleCustom();
+
+  function fail(msg) {
+    error.textContent = msg;
+    error.hidden = false;
+    result.hidden = true;
+  }
+
+  function compute() {
+    var rate = MAR.val('rate');
+    var normalHours = MAR.valOr('normal-hours', 0);
+    var otHours = MAR.val('ot-hours');
+    var weeks = MAR.valOr('ot-weeks', 0);
+
+    var mult = multSel.value === 'custom' ? MAR.val('ot-custom') : Number(multSel.value);
+
+    if (!(rate > 0)) { return fail('Enter your normal hourly rate.'); }
+    if (!(otHours > 0)) { return fail('Enter how many overtime hours you worked.'); }
+    if (!(mult > 0)) { return fail('Enter a valid overtime multiplier.'); }
+
+    var otRate = rate * mult;
+    var basePay = rate * normalHours;
+    var otPay = otRate * otHours;
+    var total = basePay + otPay;
+    var totalHours = normalHours + otHours;
+    var effective = totalHours > 0 ? total / totalHours : 0;
+
+    error.hidden = true;
+    result.hidden = false;
+
+    document.getElementById('out-total').textContent = MAR.money(total, true);
+    document.getElementById('out-total-label').innerHTML =
+      'gross this week, including <strong>' + MAR.money(otPay, true) + '</strong> of overtime';
+
+    document.getElementById('out-ot-rate').textContent = MAR.money(otRate, true);
+    document.getElementById('out-ot-pay').textContent = MAR.money(otPay, true);
+    document.getElementById('out-effective').textContent = MAR.money(effective, true);
+    document.getElementById('out-annual').textContent = MAR.money(otPay * weeks);
+
+    document.getElementById('r-nh').textContent = MAR.num(normalHours, 1);
+    document.getElementById('r-nr').textContent = MAR.money(rate, true);
+    document.getElementById('r-np').textContent = MAR.money(basePay, true);
+    document.getElementById('r-oh').textContent = MAR.num(otHours, 1);
+    document.getElementById('r-or').textContent = MAR.money(otRate, true);
+    document.getElementById('r-op').textContent = MAR.money(otPay, true);
+    document.getElementById('r-th').textContent = MAR.num(totalHours, 1);
+    document.getElementById('r-tr').textContent = MAR.money(effective, true);
+    document.getElementById('r-tp').textContent = MAR.money(total, true);
+
+    document.getElementById('out-summary').textContent =
+      'Those ' + MAR.num(otHours, 1) + ' hours at ' + MAR.num(mult, 2).replace(/\.0+$/, '') +
+      '× pay ' + MAR.money(otPay, true) + '. Across ' + MAR.num(weeks, 0) +
+      ' weeks a year that is ' + MAR.money(otPay * weeks) +
+      ' extra, and it lifts your average rate from ' + MAR.money(rate, true) +
+      ' to ' + MAR.money(effective, true) + ' an hour.';
+  }
+
+  form.addEventListener('submit', function (ev) { ev.preventDefault(); compute(); });
+  document.addEventListener('mar:currency', function () {
+    if (!result.hidden) { compute(); }
+  });
+}());
+</script>
+</body>
+</html>
