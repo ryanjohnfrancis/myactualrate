@@ -24,7 +24,7 @@ describe('Built static site integrity & strict CSP hygiene', () => {
         } else {
           assert.ok(/\bsrc="\/assets\//.test(attrs), `Unexpected script tag in ${p.outFile}: ${attrs}`);
           assert.equal(body, '', `Inline JS found in ${p.outFile}`);
-          const src = attrs.match(/\bsrc="([^"]+)"/)[1];
+          const src = attrs.match(/\bsrc="([^"]+)"/)[1].split('?')[0];
           assert.ok(fs.existsSync(path.join(ROOT, src.slice(1))), `Missing script file ${src} referenced by ${p.outFile}`);
         }
       }

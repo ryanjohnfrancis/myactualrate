@@ -126,7 +126,8 @@ function renderPage(page) {
     ? `<p class="crumbs"><a href="/">True hourly wage</a> / <a href="/calculators/">Calculators</a> / ${escHtml(page.breadcrumb)}</p>`
     : (page.slug === 'calculators/' ? `<p class="crumbs"><a href="/">True hourly wage</a> / All calculators</p>` : '');
 
-  const pageScript = page.script ? `\n<script src="${page.script}" defer></script>` : '';
+  const v = `?v=${SITE.version}`;
+  const pageScript = page.script ? `\n<script src="${page.script}${v}" defer></script>` : '';
 
   return `<!DOCTYPE html>
 <html lang="en">
@@ -136,20 +137,20 @@ function renderPage(page) {
 <title>${escHtml(page.title)}</title>
 <meta name="description" content="${escHtml(page.description)}">
 <link rel="canonical" href="${canonical}">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.svg${v}" type="image/svg+xml">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="alternate" type="text/plain" title="LLMs Methodology Guide" href="/llms.txt">
 <meta property="og:title" content="${escHtml(page.title)}">
 <meta property="og:description" content="${escHtml(page.ogDescription || page.description)}">
 <meta property="og:url" content="${canonical}">
-<meta property="og:image" content="${SITE.origin}/og-image.png">
+<meta property="og:image" content="${SITE.origin}/og-image.png${v}">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="${SITE.name}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="${escHtml(page.title)}">
 <meta name="twitter:description" content="${escHtml(page.ogDescription || page.description)}">
-<meta name="twitter:image" content="${SITE.origin}/og-image.png">
-<link rel="stylesheet" href="/assets/styles.css">
+<meta name="twitter:image" content="${SITE.origin}/og-image.png${v}">
+<link rel="stylesheet" href="/assets/styles.css${v}">
 ${jsonLd}
 </head>
 <body>
@@ -230,8 +231,8 @@ ${renderFaqSection(page.faqs)}
   </div>
 </footer>
 
-<script src="/assets/calc.js" defer></script>
-<script src="/assets/site.js" defer></script>${pageScript}
+<script src="/assets/calc.js${v}" defer></script>
+<script src="/assets/site.js${v}" defer></script>${pageScript}
 </body>
 </html>
 `;
