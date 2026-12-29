@@ -1,0 +1,19 @@
+# My Actual Rate (https://myactualrate.com)
+
+> Free, privacy-first pay and time calculators revealing what a job truly pays per hour once unpaid commuting, unpaid breaks, work-specific prep, unpaid overtime, direct work expenses, and optional take-home tax are counted honestly.
+
+## Core Tools
+- [True Hourly Wage Calculator](https://myactualrate.com/): Contract rate vs. time-adjusted rate vs. cost-adjusted rate vs. estimated take-home rate. Supports 0 commute days (remote), hybrid schedules, and separate paid vs. worked weeks.
+- [Job Offer & WFH Comparison](https://myactualrate.com/compare/): Side-by-side comparison of two job offers or office vs. hybrid vs. remote on actual hourly rate, unpaid annual hours, and travel cost.
+- [Cost in Work Hours](https://myactualrate.com/work-hours-cost/): Converts any one-off purchase or monthly/weekly subscription into hours and working days at your true hourly rate.
+
+## Supporting Calculators
+- [Commute Cost Calculator](https://myactualrate.com/commute-cost/): Driving (UK mpg, US mpg, L/100km) and public transport (daily fares vs. annual season ticket breakeven) plus unpaid travel hours.
+- [Hourly to Salary Calculator](https://myactualrate.com/hourly-to-salary/): Two-way conversion across hourly, daily, weekly, monthly, and annual gross pay.
+- [Pro Rata Salary & Holiday Calculator](https://myactualrate.com/pro-rata-salary/): Part-time and term-time pay plus editable paid-leave entitlement (with optional UK 5.6-week / 28-day statutory cap).
+- [Overtime Pay Calculator](https://myactualrate.com/overtime-pay/): Premium overtime pay at any multiplier and blended hourly rate.
+- [Pay Rise & Real Terms Calculator](https://myactualrate.com/pay-rise/): Headline percentage, monthly difference, and compounded real-terms buying power after inflation.
+- [All Calculators](https://myactualrate.com/calculators/): Complete directory.
+
+## Full Methodology & Worked Examples
+- [Full Plain-Text Methodology](https://myactualrate.com/llms-full.txt): Exact mathematical formulas, UK/US/international conventions, and worked examples.

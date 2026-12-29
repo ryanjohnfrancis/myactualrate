@@ -1,19 +1,67 @@
 <!DOCTYPE html>
-<html lang="en-GB">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Pro Rata Salary Calculator — Part-Time Pay and Holiday</title>
-<meta name="description" content="Work out what a full-time salary pays on part-time hours, plus your pro rata holiday entitlement in days and hours. Handles part-year and term-time working.">
+<title>Pro Rata Salary &amp; Holiday Calculator — Part-Time &amp; Term-Time Pay</title>
+<meta name="description" content="Work out what a full-time salary pays on part-time or term-time hours, plus your pro rata holiday entitlement in days and hours.">
 <link rel="canonical" href="https://myactualrate.com/pro-rata-salary/">
-<meta property="og:title" content="Pro Rata Salary Calculator — Part-Time Pay and Holiday">
-<meta property="og:description" content="What a full-time salary actually pays on your hours, including pro rata holiday entitlement.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="alternate" type="text/plain" title="LLMs Methodology Guide" href="/llms.txt">
+<meta property="og:title" content="Pro Rata Salary &amp; Holiday Calculator — Part-Time &amp; Term-Time Pay">
+<meta property="og:description" content="Calculate your exact pro rata salary and paid holiday allowance for part-time or term-time hours.">
 <meta property="og:url" content="https://myactualrate.com/pro-rata-salary/">
 <meta property="og:image" content="https://myactualrate.com/og-image.png">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="My Actual Rate">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Pro Rata Salary &amp; Holiday Calculator — Part-Time &amp; Term-Time Pay">
+<meta name="twitter:description" content="Calculate your exact pro rata salary and paid holiday allowance for part-time or term-time hours.">
+<meta name="twitter:image" content="https://myactualrate.com/og-image.png">
 <link rel="stylesheet" href="/assets/styles.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Pro Rata Salary Calculator",
+  "url": "https://myactualrate.com/pro-rata-salary/",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Any",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "GBP"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "My Actual Rate",
+      "item": "https://myactualrate.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Calculators",
+      "item": "https://myactualrate.com/calculators/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Pro rata salary",
+      "item": "https://myactualrate.com/pro-rata-salary/"
+    }
+  ]
+}
+</script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -21,34 +69,26 @@
   "mainEntity": [
     {
       "@type": "Question",
-      "name": "What does pro rata actually mean on a job advert?",
+      "name": "Should my pro rata hourly rate equal a full-time worker’s rate?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "It means the salary quoted is the full-time equivalent, and you will be paid the share of it that matches your hours. A post advertised at 30,000 pro rata for 22.5 hours against a 37.5-hour full-time week pays 18,000, because 22.5 divided by 37.5 is 0.6. The advertised number is never what a part-time holder of the post receives."
+        "text": "Yes. Because both pay and hours scale by the exact same fraction, the hourly rate stays identical. If an employer’s pro rata quote produces a lower hourly rate, the maths is wrong and worth challenging."
       }
     },
     {
       "@type": "Question",
-      "name": "How is pro rata holiday entitlement calculated in the UK?",
+      "name": "How does the UK 28-day statutory holiday cap work?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Almost all workers are entitled to 5.6 weeks of paid holiday a year, and the weeks stay the same however many days you work. Multiply 5.6 by the number of days you work each week: five days gives 28 days, three days gives 16.8 days. The entitlement is capped at 28 days, so working six or seven days a week does not increase it."
+        "text": "Under UK law, statutory minimum holiday is 5.6 weeks multiplied by days worked per week, capped at 28 days even if you work 6 or 7 days. Uncheck the UK statutory cap box if you are outside the UK or have a more generous contractual allowance."
       }
     },
     {
       "@type": "Question",
-      "name": "Is my pro rata hourly rate the same as a full-timer's?",
+      "name": "How does term-time only working affect pro rata pay?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "It should be, and that is the point of pro rata. Because both the salary and the hours are scaled by the same fraction, the hourly rate is unchanged. If your calculated hourly rate comes out below a full-time colleague's on the same grade, the salary has not been scaled properly and it is worth querying."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "How does term-time only working affect the figure?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Two reductions apply, one for hours and one for weeks. A term-time post is pro rated for the hours you work each week and again for the weeks of the year you are paid across, so someone working 30 hours over 39 weeks against a 37.5-hour, 52-week post receives 0.8 times 0.75, which is 60 per cent of the full-time salary. Pay is then usually spread evenly over twelve months."
+        "text": "Both reductions multiply: your weekly hours ratio times your paid weeks ratio (for example, 30/37.5 × 39/52 = 0.60, or 60% of the full-time salary), usually paid in 12 equal monthly instalments."
       }
     }
   ]
@@ -56,235 +96,213 @@
 </script>
 </head>
 <body>
+<a class="skip-link" href="#main">Skip to calculator</a>
 
 <header class="site-header">
-  <div class="wrap">
-    <a class="brand" href="/">My Actual <span>Rate</span></a>
-    <nav class="site-nav" aria-label="Calculators">
-      <a href="/">True hourly wage</a>
-      <a href="/hourly-to-salary/">Hourly &amp; salary</a>
-      <a href="/pro-rata-salary/">Pro rata</a>
-      <a href="/overtime-pay/">Overtime</a>
-      <a href="/commute-cost/">Commute cost</a>
-      <a href="/pay-rise/">Pay rise</a>
-      <a href="/work-hours-cost/">Cost in hours</a>
-      <a href="/calculators/">All</a>
-    </nav>
+  <div class="wrap header-bar">
+    <a class="brand" href="/">
+      <svg class="brand-mark" viewBox="0 0 64 64" width="24" height="24" aria-hidden="true">
+        <rect width="64" height="64" rx="14" fill="#0f1720"/>
+        <circle cx="32" cy="32" r="21" fill="none" stroke="#52bad0" stroke-width="4"/>
+        <path d="M32 18v14l10 6" fill="none" stroke="#edf1f5" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M32 11a21 21 0 0 1 18.2 10.5" fill="none" stroke="#f07a72" stroke-width="4.5" stroke-linecap="round"/>
+      </svg>
+      <span>My Actual <em class="brand-accent">Rate</em></span>
+    </a>
+
+    <div class="nav-cluster">
+      <nav class="site-nav" aria-label="Primary">
+        <a class="hide-sm" href="/">True wage</a>
+        <a href="/compare/">Compare</a>
+        <a class="hide-xs" href="/work-hours-cost/">Cost in hours</a>
+        <details class="nav-more">
+          <summary>Tools ▾</summary>
+          <div class="nav-menu" role="menu">
+            <a href="/">True hourly wage</a>
+            <a href="/compare/">Compare jobs &amp; WFH</a>
+            <a href="/work-hours-cost/">Cost in work hours</a>
+            <a href="/commute-cost/">Commute cost</a>
+            <div class="menu-sep"></div>
+            <a href="/hourly-to-salary/">Hourly &amp; salary</a>
+            <a href="/pro-rata-salary/">Pro rata salary</a>
+            <a href="/overtime-pay/">Overtime pay</a>
+            <a href="/pay-rise/">Pay rise &amp; inflation</a>
+            <div class="menu-sep"></div>
+            <a href="/calculators/">All 8 calculators</a>
+          </div>
+        </details>
+      </nav>
+      <button type="button" class="theme-btn" id="theme-toggle" aria-pressed="false" aria-label="Toggle light or dark theme">
+        <span class="theme-icon" id="theme-icon" aria-hidden="true">☾</span>
+        <span class="theme-text" id="theme-text">Dark</span>
+      </button>
+    </div>
   </div>
 </header>
 
-<main>
+<main id="main">
   <div class="wrap">
-    <p class="crumbs"><a href="/calculators/">Calculators</a> → Pro rata salary</p>
-
+    <p class="crumbs"><a href="/">True hourly wage</a> / <a href="/calculators/">Calculators</a> / Pro rata salary</p>
+    <span class="eyebrow">Part-time &amp; term-time</span>
     <h1>Pro rata salary calculator</h1>
-    <p class="standfirst">A job advertised at "£30,000 pro rata" does not pay £30,000. Enter the full-time figure and your own hours to see what the post actually pays you — and what holiday you are owed.</p>
+    <p class="standfirst">A role advertised as “pro rata” quotes the full-time salary, not what you will receive. Enter the full-time terms and your actual schedule to see your true share and holiday allowance.</p>
 
-    <form class="calc" id="calc" novalidate>
-      <fieldset>
-        <legend>The full-time post</legend>
-        <div class="grid">
-          <div class="field">
-            <label for="currency">Currency</label>
-            <select id="currency"></select>
-          </div>
-          <div class="field">
-            <label for="fte-salary">Full-time salary advertised</label>
-            <div class="affix">
-              <span class="sym" data-sym>£</span>
-              <input type="number" id="fte-salary" step="100" min="0" value="30000" inputmode="decimal">
+    <div class="workspace">
+      <form class="card calc" id="calc" novalidate>
+        <fieldset>
+          <legend>The full-time post</legend>
+          <div class="grid">
+            <div class="field">
+              <label for="currency">Currency &amp; region</label>
+              <select id="currency"></select>
+            </div>
+            <div class="field">
+              <label for="fte-salary">Advertised full-time salary</label>
+              <div class="affix">
+                <span class="sym" data-sym>£</span>
+                <input type="number" id="fte-salary" step="500" min="0" value="32000" inputmode="decimal">
+              </div>
+            </div>
+            <div class="field">
+              <label for="fte-hours">Full-time hours / week</label>
+              <input type="number" id="fte-hours" step="0.5" min="1" max="100" value="37.5" inputmode="decimal">
             </div>
           </div>
-          <div class="field">
-            <label for="fte-hours">Full-time hours per week</label>
-            <input type="number" id="fte-hours" step="0.5" min="1" max="100" value="37.5">
-            <span class="hint">Stated in the advert or contract. Usually 37.5 or 40.</span>
+        </fieldset>
+
+        <fieldset>
+          <legend>Your part-time schedule</legend>
+          <div class="grid">
+            <div class="field">
+              <label for="my-hours">Your hours / week</label>
+              <input type="number" id="my-hours" step="0.5" min="0.5" max="100" value="22.5" inputmode="decimal">
+            </div>
+            <div class="field">
+              <label for="my-days">Your days / week</label>
+              <input type="number" id="my-days" step="0.5" min="0.5" max="7" value="3" inputmode="decimal">
+            </div>
+            <div class="field">
+              <label for="my-weeks">Paid weeks / year</label>
+              <input type="number" id="my-weeks" step="1" min="1" max="52" value="52" inputmode="numeric">
+              <span class="hint">52 for year-round; e.g. 39 for term-time only.</span>
+            </div>
           </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Paid leave allowance</legend>
+          <div class="grid">
+            <div class="field">
+              <label for="holiday-weeks">Full-time leave (weeks / year)</label>
+              <input type="number" id="holiday-weeks" step="0.1" min="0" max="20" value="5.6" inputmode="decimal">
+              <span class="hint" data-holiday-note></span>
+            </div>
+          </div>
+          <div class="toggle-box">
+            <label class="toggle-head">
+              <span class="toggle-title">
+                <input type="checkbox" id="uk-cap" checked>
+                Apply UK statutory 28-day cap
+              </span>
+              <span class="toggle-sub">UK rule only</span>
+            </label>
+          </div>
+        </fieldset>
+
+        <p class="error" id="error" hidden role="alert"></p>
+      </form>
+
+      <section class="result-card result-sticky" aria-live="polite">
+        <div class="result-kicker">Your pro rata pay</div>
+        <div class="headline">
+          <span class="big" id="out-salary">—</span>
+          <span class="big-label" id="out-salary-label"></span>
         </div>
-      </fieldset>
 
-      <fieldset>
-        <legend>Your hours</legend>
-        <div class="grid">
-          <div class="field">
-            <label for="my-hours">Your hours per week</label>
-            <input type="number" id="my-hours" step="0.5" min="0.5" max="100" value="22.5">
-          </div>
-          <div class="field">
-            <label for="my-days">Your days per week</label>
-            <input type="number" id="my-days" step="0.5" min="0.5" max="7" value="3">
-            <span class="hint">Used for your holiday entitlement in days.</span>
-          </div>
-          <div class="field">
-            <label for="my-weeks">Weeks paid per year</label>
-            <input type="number" id="my-weeks" step="1" min="1" max="52" value="52">
-            <span class="hint">Lower this only for term-time or seasonal posts. 39 is typical term-time.</span>
-          </div>
+        <div class="tiles">
+          <div class="tile"><span class="v" id="out-fraction">—</span><span class="k">Share of full-time</span></div>
+          <div class="tile"><span class="v" id="out-monthly">—</span><span class="k">Gross / month</span></div>
+          <div class="tile"><span class="v" id="out-hourly">—</span><span class="k">Hourly rate (same as FTE)</span></div>
+          <div class="tile"><span class="v" id="out-holiday">—</span><span class="k">Paid leave / year</span></div>
         </div>
-      </fieldset>
 
-      <button class="btn" type="submit">Calculate pro rata pay</button>
-      <p class="error" id="error" hidden role="alert"></p>
-    </form>
+        <div class="chart-block">
+          <div class="chart-title"><span>Full-time vs your share</span></div>
+          <div id="prorata-bars"></div>
+        </div>
 
-    <section class="result" id="result" hidden aria-live="polite">
-      <h2 class="sr-only">Your result</h2>
-      <div class="headline">
-        <span class="big" id="out-salary">—</span>
-        <span class="big-label" id="out-salary-label"></span>
-      </div>
+        <div class="table-scroll">
+          <table>
+            <caption>Full-time post vs your pro rata pay</caption>
+            <thead><tr><th scope="col">Period</th><th scope="col">Full-time</th><th scope="col">You</th></tr></thead>
+            <tbody>
+              <tr><td>Per year</td><td id="f-year">—</td><td id="m-year">—</td></tr>
+              <tr><td>Per month</td><td id="f-month">—</td><td id="m-month">—</td></tr>
+              <tr><td>Per week worked</td><td id="f-week">—</td><td id="m-week">—</td></tr>
+              <tr><td>Per hour</td><td id="f-hour">—</td><td id="m-hour">—</td></tr>
+            </tbody>
+          </table>
+        </div>
 
-      <div class="tiles">
-        <div class="tile"><span class="v" id="out-fraction">—</span><span class="k">Of the full-time salary</span></div>
-        <div class="tile"><span class="v" id="out-monthly">—</span><span class="k">Gross per month</span></div>
-        <div class="tile"><span class="v" id="out-hourly">—</span><span class="k">Hourly rate, same as full-time</span></div>
-        <div class="tile"><span class="v" id="out-holiday">—</span><span class="k">Paid holiday days a year</span></div>
-      </div>
+        <p class="note" id="out-holiday-note"></p>
 
-      <div class="table-scroll">
-        <table>
-          <caption>Your pay against the full-time post</caption>
-          <thead>
-            <tr><th scope="col">Period</th><th scope="col">Full-time post</th><th scope="col">You</th></tr>
-          </thead>
-          <tbody>
-            <tr><td>Per year</td><td id="f-year">—</td><td id="m-year">—</td></tr>
-            <tr><td>Per month</td><td id="f-month">—</td><td id="m-month">—</td></tr>
-            <tr><td>Per week worked</td><td id="f-week">—</td><td id="m-week">—</td></tr>
-            <tr><td>Per hour</td><td id="f-hour">—</td><td id="m-hour">—</td></tr>
-          </tbody>
-        </table>
-      </div>
-
-      <p class="note" id="out-holiday-note"></p>
-      <p class="note">Holiday entitlement uses the UK statutory minimum of 5.6 weeks, capped at 28 days. Your employer may offer more — check your contract. See <a href="https://www.gov.uk/holiday-entitlement-rights" rel="noopener">GOV.UK holiday entitlement</a>.</p>
-    </section>
-
-    <h2>How pro rata pay is worked out</h2>
-    <p>Pro rata means "in proportion". Divide your weekly hours by the full-time hours for the post to get your fraction, then apply that fraction to the advertised salary. Twenty-two and a half hours against a 37.5-hour week is 0.6, so a £30,000 post pays £18,000.</p>
-    <p>If you are also paid for fewer weeks than the full-time post — term-time or seasonal work — a second fraction applies on top. Thirty-nine weeks out of 52 is 0.75, and the two fractions multiply together rather than adding.</p>
-    <p>The useful check is the hourly rate. Scaling pay and hours by the same number leaves the hourly rate untouched, so yours should match a full-timer's on the same grade exactly. If it does not, the salary has not been pro rated properly, and that is worth raising.</p>
-
-    <h2>Holiday is the part people lose out on</h2>
-    <p>Statutory holiday in the UK is 5.6 weeks a year, and crucially it is measured in weeks, not days. Your entitlement is 5.6 multiplied by the days you work each week: five days gives the familiar 28 days, four days gives 22.4, three days gives 16.8.</p>
-    <p>This is where part-time staff are most often short-changed, usually by an employer halving a five-day worker's 28 days into 14 for someone working two and a half days rather than calculating 5.6 × 2.5 = 14 properly, or by simply offering "pro rata of 20 days" while ignoring the statutory floor. The entitlement is also capped at 28 days, so working a six-day week does not earn you more.</p>
-    <p>Part days are normal and legal. An entitlement of 16.8 days cannot be rounded down — employers may round up, but never down.</p>
-
-    <h2>Frequently asked questions</h2>
-    <div class="faq">
-      <details>
-        <summary>What does pro rata actually mean on a job advert?</summary>
-        <p>It means the salary quoted is the full-time equivalent, and you will be paid the share of it that matches your hours. A post advertised at £30,000 pro rata for 22.5 hours against a 37.5-hour full-time week pays £18,000, because 22.5 divided by 37.5 is 0.6. The advertised number is never what a part-time holder of the post receives.</p>
-      </details>
-      <details>
-        <summary>How is pro rata holiday entitlement calculated in the UK?</summary>
-        <p>Almost all workers are entitled to 5.6 weeks of paid holiday a year, and the weeks stay the same however many days you work. Multiply 5.6 by the number of days you work each week: five days gives 28 days, three days gives 16.8 days. The entitlement is capped at 28 days, so working six or seven days a week does not increase it.</p>
-      </details>
-      <details>
-        <summary>Is my pro rata hourly rate the same as a full-timer's?</summary>
-        <p>It should be, and that is the point of pro rata. Because both the salary and the hours are scaled by the same fraction, the hourly rate is unchanged. If your calculated hourly rate comes out below a full-time colleague's on the same grade, the salary has not been scaled properly and it is worth querying.</p>
-      </details>
-      <details>
-        <summary>How does term-time only working affect the figure?</summary>
-        <p>Two reductions apply, one for hours and one for weeks. A term-time post is pro rated for the hours you work each week and again for the weeks of the year you are paid across, so someone working 30 hours over 39 weeks against a 37.5-hour, 52-week post receives 0.8 × 0.75, which is 60 per cent of the full-time salary. Pay is then usually spread evenly over twelve months.</p>
-      </details>
+        <div class="actions">
+          <button type="button" class="btn" id="btn-share-link">Copy private link</button>
+        </div>
+        <div class="status-toast" id="share-toast" role="status" aria-live="polite"></div>
+      </section>
     </div>
+
+    <div class="prose">
+      <h2>How pro rata pay and leave work</h2>
+      <p>Pro rata means “in proportion”. Your weekly hours divided by full-time weekly hours gives your hours fraction; for term-time or seasonal roles, paid weeks divided by 52 multiplies on top. Because pay and hours scale by the same factor, your hourly rate must match a full-time colleague on the same grade.</p>
+      <p>Holiday law varies by country. In the UK, statutory leave is 5.6 weeks capped at 28 days (including bank holidays); in the EU, Australia, and New Zealand statutory minimums start at 4 weeks; in the US paid leave is set by contract. Edit the full-time leave weeks field to match your contract anywhere in the world.</p>
+    </div>
+
+    <section aria-labelledby="faq-heading">
+      <h2 id="faq-heading">Frequently asked questions</h2>
+      <div class="faq">
+      <details>
+        <summary>Should my pro rata hourly rate equal a full-time worker’s rate?</summary>
+        <p>Yes. Because both pay and hours scale by the exact same fraction, the hourly rate stays identical. If an employer’s pro rata quote produces a lower hourly rate, the maths is wrong and worth challenging.</p>
+      </details>
+      <details>
+        <summary>How does the UK 28-day statutory holiday cap work?</summary>
+        <p>Under UK law, statutory minimum holiday is 5.6 weeks multiplied by days worked per week, capped at 28 days even if you work 6 or 7 days. Uncheck the UK statutory cap box if you are outside the UK or have a more generous contractual allowance.</p>
+      </details>
+      <details>
+        <summary>How does term-time only working affect pro rata pay?</summary>
+        <p>Both reductions multiply: your weekly hours ratio times your paid weeks ratio (for example, 30/37.5 × 39/52 = 0.60, or 60% of the full-time salary), usually paid in 12 equal monthly instalments.</p>
+      </details>
+      </div>
+    </section>
   </div>
 </main>
 
 <footer class="site-footer">
   <div class="wrap">
-    <p><strong>Method.</strong> Pay figures are gross, before tax and deductions. Holiday entitlement follows the UK statutory minimum of 5.6 weeks a year, capped at 28 days, as set out by <a href="https://www.gov.uk/holiday-entitlement-rights" rel="noopener">GOV.UK</a>. Your contract may be more generous. These are estimates, not financial or legal advice.</p>
-    <p>Last reviewed September 2026 · Version 2.0 · <a href="/calculators/">All calculators</a></p>
+    <div class="footer-grid">
+      <div>
+        <p><strong>Method &amp; privacy.</strong> Every calculation runs locally in your browser with zero tracking cookies and zero server storage. Share links encode values inside the URL <code>#hash</code> fragment, which browsers never send to servers. Figures are estimates to inform your own thinking, not tax, legal, or financial advice.</p>
+      </div>
+      <div>
+        <p><strong>Reference data &amp; machine docs:</strong></p>
+        <ul>
+          <li><a href="https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/employmentandemployeetypes/articles/timetraveltrendsinengland/2013to2022" rel="noopener">UK ONS commuting trends</a> · <a href="https://www.gov.uk/holiday-entitlement-rights" rel="noopener">GOV.UK holiday rights</a></li>
+          <li><a href="https://www.census.gov/topics/employment/commuting.html" rel="noopener">US Census commuting data</a> · <a href="https://www.bls.gov/tus/" rel="noopener">BLS Time Use Survey</a></li>
+          <li><a href="/llms.txt">llms.txt</a> · <a href="/llms-full.txt">Full methodology (plain text)</a> · <a href="/calculators/">All calculators</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-meta">
+      <span>My Actual Rate · Version 3.0 · Last reviewed December 2026</span>
+      <span>100% client-side · Zero external CDNs</span>
+    </div>
   </div>
 </footer>
 
-<script src="/assets/site.js"></script>
-<script>
-(function () {
-  'use strict';
-  var form = document.getElementById('calc');
-  var result = document.getElementById('result');
-  var error = document.getElementById('error');
-
-  var STATUTORY_WEEKS = 5.6;
-  var HOLIDAY_CAP_DAYS = 28;
-
-  function fail(msg) {
-    error.textContent = msg;
-    error.hidden = false;
-    result.hidden = true;
-  }
-
-  function compute() {
-    var fteSalary = MAR.val('fte-salary');
-    var fteHours = MAR.val('fte-hours');
-    var myHours = MAR.val('my-hours');
-    var myDays = MAR.val('my-days');
-    var myWeeks = MAR.val('my-weeks');
-
-    if (!(fteSalary > 0)) { return fail('Enter the advertised full-time salary.'); }
-    if (!(fteHours > 0)) { return fail('Enter the full-time hours for the post.'); }
-    if (!(myHours > 0)) { return fail('Enter your own weekly hours.'); }
-    if (!(myDays > 0)) { return fail('Enter how many days a week you work.'); }
-    if (!(myWeeks > 0)) { return fail('Enter how many weeks a year you are paid for.'); }
-    if (myHours > fteHours) {
-      return fail('Your hours are above the full-time figure, so the post is not pro rata. Check the full-time hours.');
-    }
-
-    var hoursFraction = myHours / fteHours;
-    var weeksFraction = myWeeks / 52;
-    var fraction = hoursFraction * weeksFraction;
-
-    var mySalary = fteSalary * fraction;
-    var hourly = fteSalary / (fteHours * 52);
-    var myWeekly = hourly * myHours;
-    var fteWeekly = hourly * fteHours;
-
-    var holidayDays = Math.min(STATUTORY_WEEKS * myDays, HOLIDAY_CAP_DAYS);
-    var hoursPerDay = myHours / myDays;
-    var holidayHours = holidayDays * hoursPerDay;
-
-    error.hidden = true;
-    result.hidden = false;
-
-    document.getElementById('out-salary').textContent = MAR.money(mySalary);
-    document.getElementById('out-salary-label').innerHTML =
-      'a year, from a post advertised at <strong>' + MAR.money(fteSalary) + '</strong>';
-
-    document.getElementById('out-fraction').textContent = MAR.num(fraction * 100, 1) + '%';
-    document.getElementById('out-monthly').textContent = MAR.money(mySalary / 12);
-    document.getElementById('out-hourly').textContent = MAR.money(hourly, true);
-    document.getElementById('out-holiday').textContent = MAR.num(holidayDays, 1);
-
-    document.getElementById('f-year').textContent = MAR.money(fteSalary);
-    document.getElementById('m-year').textContent = MAR.money(mySalary);
-    document.getElementById('f-month').textContent = MAR.money(fteSalary / 12);
-    document.getElementById('m-month').textContent = MAR.money(mySalary / 12);
-    document.getElementById('f-week').textContent = MAR.money(fteWeekly, true);
-    document.getElementById('m-week').textContent = MAR.money(myWeekly, true);
-    document.getElementById('f-hour').textContent = MAR.money(hourly, true);
-    document.getElementById('m-hour').textContent = MAR.money(hourly, true);
-
-    var note = 'Working ' + MAR.num(myDays, 1) + ' days a week, your statutory holiday is ' +
-      MAR.num(holidayDays, 1) + ' days a year — about ' + MAR.num(holidayHours, 1) + ' hours.';
-    if (STATUTORY_WEEKS * myDays > HOLIDAY_CAP_DAYS) {
-      note += ' The 5.6-week formula would give ' + MAR.num(STATUTORY_WEEKS * myDays, 1) +
-        ' days, but statutory entitlement is capped at 28.';
-    }
-    if (myWeeks < 52) {
-      note += ' Because you are paid for ' + MAR.num(myWeeks, 0) +
-        ' weeks rather than 52, a second reduction of ' + MAR.num(weeksFraction * 100, 1) +
-        '% has been applied on top of the hours reduction.';
-    }
-    document.getElementById('out-holiday-note').textContent = note;
-  }
-
-  form.addEventListener('submit', function (ev) { ev.preventDefault(); compute(); });
-  document.addEventListener('mar:currency', function () {
-    if (!result.hidden) { compute(); }
-  });
-}());
-</script>
+<script src="/assets/calc.js" defer></script>
+<script src="/assets/site.js" defer></script>
+<script src="/assets/pages/pro-rata-salary.js" defer></script>
 </body>
 </html>

@@ -1,19 +1,67 @@
 <!DOCTYPE html>
-<html lang="en-GB">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Cost in Work Hours Calculator — Price Anything in Your Time</title>
-<meta name="description" content="Convert any price into the hours of work it costs you. Enter your real hourly rate and a purchase price to see the cost in hours, working days and share of your monthly pay.">
+<meta name="description" content="Convert any purchase or monthly subscription into the hours and working days of your life it actually costs. Carries over your true hourly wage automatically.">
 <link rel="canonical" href="https://myactualrate.com/work-hours-cost/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="alternate" type="text/plain" title="LLMs Methodology Guide" href="/llms.txt">
 <meta property="og:title" content="Cost in Work Hours Calculator — Price Anything in Your Time">
-<meta property="og:description" content="How many hours of your working life does it cost? Price any purchase in time rather than money.">
+<meta property="og:description" content="Convert any purchase or subscription into the real hours and working days it costs you.">
 <meta property="og:url" content="https://myactualrate.com/work-hours-cost/">
 <meta property="og:image" content="https://myactualrate.com/og-image.png">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="My Actual Rate">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Cost in Work Hours Calculator — Price Anything in Your Time">
+<meta name="twitter:description" content="Convert any purchase or subscription into the real hours and working days it costs you.">
+<meta name="twitter:image" content="https://myactualrate.com/og-image.png">
 <link rel="stylesheet" href="/assets/styles.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Cost in Work Hours Calculator",
+  "url": "https://myactualrate.com/work-hours-cost/",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Any",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "GBP"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "My Actual Rate",
+      "item": "https://myactualrate.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Calculators",
+      "item": "https://myactualrate.com/calculators/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Cost in hours",
+      "item": "https://myactualrate.com/work-hours-cost/"
+    }
+  ]
+}
+</script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -24,31 +72,23 @@
       "name": "How do I work out what something costs in hours of work?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Divide the price by your hourly rate. A 60 purchase against a rate of 12 an hour costs five hours of work. Using your true hourly wage rather than your contracted rate gives a more honest answer, because it counts the commute and unpaid breaks the job also takes from you."
+        "text": "Divide the price by your hourly rate. Using your true take-home hourly rate (after unpaid commuting, breaks, and tax) gives the most honest figure because purchases come out of post-tax pay."
       }
     },
     {
       "@type": "Question",
-      "name": "Should I use my gross or net hourly rate?",
+      "name": "Why include a monthly and weekly subscription toggle?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Net, if you want the figure that reflects reality. You buy things with take-home pay, not gross pay, so dividing a price by your gross rate understates the hours considerably — often by a quarter or more. The calculator does not know your tax position, so enter a net rate yourself if that is the comparison you want."
+        "text": "Recurring charges hide their real cost in small instalments. Switching Frequency to Monthly multiplies by 12 automatically so you can see how many full working days a year a subscription quietly consumes."
       }
     },
     {
       "@type": "Question",
-      "name": "Why price things in hours rather than money?",
+      "name": "Does my hourly rate carry over safely if I switch currency?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Money is abstract and hours are not. Most people have a poor intuition for whether 400 is a lot, but a very clear intuition about whether something is worth two and a half working days. The conversion tends to make small recurring costs look worse and one-off purchases of durable things look better than the price alone suggests."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Does this account for a subscription or repeat purchase?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Enter the annual total rather than the monthly price and the answer becomes far more revealing. A subscription at 12 a month is 144 a year, which on a modest rate is well over a full working day every year, repeating indefinitely for as long as you keep paying it."
+        "text": "Yes. Your saved profile stores both the rate and its currency code, so switching from GBP to USD or INR will never accidentally reuse a pounds figure under a different currency symbol."
       }
     }
   ]
@@ -56,211 +96,195 @@
 </script>
 </head>
 <body>
+<a class="skip-link" href="#main">Skip to calculator</a>
 
 <header class="site-header">
-  <div class="wrap">
-    <a class="brand" href="/">My Actual <span>Rate</span></a>
-    <nav class="site-nav" aria-label="Calculators">
-      <a href="/">True hourly wage</a>
-      <a href="/hourly-to-salary/">Hourly &amp; salary</a>
-      <a href="/pro-rata-salary/">Pro rata</a>
-      <a href="/overtime-pay/">Overtime</a>
-      <a href="/commute-cost/">Commute cost</a>
-      <a href="/pay-rise/">Pay rise</a>
-      <a href="/work-hours-cost/">Cost in hours</a>
-      <a href="/calculators/">All</a>
-    </nav>
+  <div class="wrap header-bar">
+    <a class="brand" href="/">
+      <svg class="brand-mark" viewBox="0 0 64 64" width="24" height="24" aria-hidden="true">
+        <rect width="64" height="64" rx="14" fill="#0f1720"/>
+        <circle cx="32" cy="32" r="21" fill="none" stroke="#52bad0" stroke-width="4"/>
+        <path d="M32 18v14l10 6" fill="none" stroke="#edf1f5" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M32 11a21 21 0 0 1 18.2 10.5" fill="none" stroke="#f07a72" stroke-width="4.5" stroke-linecap="round"/>
+      </svg>
+      <span>My Actual <em class="brand-accent">Rate</em></span>
+    </a>
+
+    <div class="nav-cluster">
+      <nav class="site-nav" aria-label="Primary">
+        <a class="hide-sm" href="/">True wage</a>
+        <a href="/compare/">Compare</a>
+        <a class="hide-xs" href="/work-hours-cost/">Cost in hours</a>
+        <details class="nav-more">
+          <summary>Tools ▾</summary>
+          <div class="nav-menu" role="menu">
+            <a href="/">True hourly wage</a>
+            <a href="/compare/">Compare jobs &amp; WFH</a>
+            <a href="/work-hours-cost/">Cost in work hours</a>
+            <a href="/commute-cost/">Commute cost</a>
+            <div class="menu-sep"></div>
+            <a href="/hourly-to-salary/">Hourly &amp; salary</a>
+            <a href="/pro-rata-salary/">Pro rata salary</a>
+            <a href="/overtime-pay/">Overtime pay</a>
+            <a href="/pay-rise/">Pay rise &amp; inflation</a>
+            <div class="menu-sep"></div>
+            <a href="/calculators/">All 8 calculators</a>
+          </div>
+        </details>
+      </nav>
+      <button type="button" class="theme-btn" id="theme-toggle" aria-pressed="false" aria-label="Toggle light or dark theme">
+        <span class="theme-icon" id="theme-icon" aria-hidden="true">☾</span>
+        <span class="theme-text" id="theme-text">Dark</span>
+      </button>
+    </div>
   </div>
 </header>
 
-<main>
+<main id="main">
   <div class="wrap">
-    <p class="crumbs"><a href="/calculators/">Calculators</a> → Cost in work hours</p>
-
+    <p class="crumbs"><a href="/">True hourly wage</a> / <a href="/calculators/">Calculators</a> / Cost in hours</p>
+    <span class="eyebrow">Money to time</span>
     <h1>Cost in work hours calculator</h1>
-    <p class="standfirst">Prices are abstract. Hours are not. Convert any purchase into the working time it actually costs you.</p>
+    <p class="standfirst">Prices are abstract. Hours are not. Convert any one-off purchase — or recurring subscription — into the working time it actually costs you.</p>
 
-    <form class="calc" id="calc" novalidate>
-      <fieldset>
-        <legend>Your rate</legend>
-        <div class="grid">
-          <div class="field">
-            <label for="currency">Currency</label>
-            <select id="currency"></select>
-          </div>
-          <div class="field">
-            <label for="rate">Your hourly rate</label>
-            <div class="affix">
-              <span class="sym" data-sym>£</span>
-              <input type="number" id="rate" step="0.01" min="0" value="12.00" inputmode="decimal">
+    <div class="workspace">
+      <form class="card calc" id="calc" novalidate>
+        <fieldset>
+          <legend>Your rate</legend>
+          <div class="grid">
+            <div class="field">
+              <label for="currency">Currency &amp; region</label>
+              <select id="currency"></select>
             </div>
-            <span class="hint" id="hint-rate">Use your take-home rate for the truest answer.</span>
-          </div>
-          <div class="field">
-            <label for="hours-day">Hours in your working day</label>
-            <input type="number" id="hours-day" step="0.5" min="0.5" max="24" value="7.5">
-          </div>
-          <div class="field">
-            <label for="hours-week">Hours in your working week</label>
-            <input type="number" id="hours-week" step="0.5" min="0.5" max="100" value="37.5">
-          </div>
-        </div>
-      </fieldset>
-
-      <fieldset>
-        <legend>The purchase</legend>
-        <div class="grid">
-          <div class="field">
-            <label for="price">Price</label>
-            <div class="affix">
-              <span class="sym" data-sym>£</span>
-              <input type="number" id="price" step="0.01" min="0" value="600" inputmode="decimal">
+            <div class="field">
+              <label for="rate">Your hourly rate</label>
+              <div class="affix">
+                <span class="sym" data-sym>£</span>
+                <input type="number" id="rate" step="0.01" min="0" value="15.00" inputmode="decimal">
+              </div>
+              <span class="hint" id="hint-rate">Use your actual take-home rate for the truest answer.</span>
             </div>
-            <span class="hint">For anything recurring, enter the annual total.</span>
+            <div class="field">
+              <label for="hours-day">Hours / working day</label>
+              <input type="number" id="hours-day" step="0.5" min="0.5" max="24" value="7.5" inputmode="decimal">
+            </div>
+            <div class="field">
+              <label for="hours-week">Hours / working week</label>
+              <input type="number" id="hours-week" step="0.5" min="0.5" max="168" value="37.5" inputmode="decimal">
+            </div>
           </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>The purchase</legend>
+          <div class="grid">
+            <div class="field">
+              <label for="price">Price</label>
+              <div class="affix">
+                <span class="sym" data-sym>£</span>
+                <input type="number" id="price" step="0.01" min="0" value="500" inputmode="decimal">
+              </div>
+            </div>
+            <div class="field">
+              <label for="frequency">Frequency</label>
+              <select id="frequency">
+                <option value="once">One-off purchase</option>
+                <option value="monthly">Monthly subscription (×12 / yr)</option>
+                <option value="weekly">Weekly habit (×52 / yr)</option>
+              </select>
+            </div>
+          </div>
+        </fieldset>
+
+        <p class="error" id="error" hidden role="alert"></p>
+      </form>
+
+      <section class="result-card result-sticky is-loss" aria-live="polite">
+        <div class="result-kicker">Time cost</div>
+        <div class="headline">
+          <span class="big bad" id="out-time">—</span>
+          <span class="big-label" id="out-time-label"></span>
         </div>
-      </fieldset>
 
-      <button class="btn" type="submit">Convert to hours</button>
-      <p class="error" id="error" hidden role="alert"></p>
-    </form>
+        <div class="tiles">
+          <div class="tile"><span class="v" id="out-hours">—</span><span class="k">Hours of work</span></div>
+          <div class="tile"><span class="v" id="out-days">—</span><span class="k">Working days</span></div>
+          <div class="tile"><span class="v" id="out-weeks">—</span><span class="k">Working weeks</span></div>
+          <div class="tile"><span class="v" id="out-share">—</span><span class="k" id="out-share-label">Of a month’s pay</span></div>
+        </div>
 
-    <section class="result" id="result" hidden aria-live="polite">
-      <h2 class="sr-only">Your result</h2>
-      <div class="headline">
-        <span class="big bad" id="out-time">—</span>
-        <span class="big-label" id="out-time-label"></span>
-      </div>
+        <div class="chart-block">
+          <div class="chart-title"><span>Against a full working week</span></div>
+          <div id="cost-bars"></div>
+        </div>
 
-      <div class="tiles">
-        <div class="tile"><span class="v" id="out-hours">—</span><span class="k">Hours of work</span></div>
-        <div class="tile"><span class="v" id="out-days">—</span><span class="k">Working days</span></div>
-        <div class="tile"><span class="v" id="out-weeks">—</span><span class="k">Working weeks</span></div>
-        <div class="tile"><span class="v" id="out-share">—</span><span class="k">Of a month's pay</span></div>
-      </div>
+        <div class="table-scroll">
+          <table>
+            <caption>What other amounts cost at this rate</caption>
+            <thead><tr><th scope="col">Price</th><th scope="col">Time to earn it</th></tr></thead>
+            <tbody id="scale"></tbody>
+          </table>
+        </div>
 
-      <div class="table-scroll">
-        <table>
-          <caption>What other amounts cost you at this rate</caption>
-          <thead>
-            <tr><th scope="col">Price</th><th scope="col">Time to earn it</th></tr>
-          </thead>
-          <tbody id="scale"></tbody>
-        </table>
-      </div>
+        <p class="note" id="out-summary"></p>
 
-      <p class="note" id="out-summary"></p>
-      <p class="note">For the rate that reflects what the job really costs you, including the commute, use the <a href="/">true hourly wage calculator</a> first — the result carries over to this page automatically.</p>
-    </section>
+        <div class="actions">
+          <button type="button" class="btn" id="btn-share-link">Copy private link</button>
+        </div>
+        <div class="status-toast" id="share-toast" role="status" aria-live="polite"></div>
+      </section>
+    </div>
 
-    <h2>Why the conversion changes decisions</h2>
-    <p>Money is a unit most people handle badly. Whether £400 is expensive depends on context none of us hold in mind reliably. Two and a half working days, on the other hand, is immediately legible — you know exactly what that feels like, because you have lived it.</p>
-    <p>The effect is not uniform, which is what makes it useful rather than merely gloomy. Small recurring costs come out looking much worse than their price tag suggests, because the annual total is what matters and nobody thinks in annual totals. Durable one-off purchases often come out looking better: a good chair at three days of work, used daily for a decade, is a straightforwardly sound trade.</p>
-    <p>The rate you choose sets how honest the answer is. Your contracted rate gives the flattering version. Your true hourly wage, with the commute and unpaid breaks counted, gives a harder one. Your net true hourly wage, after tax, gives the real one — and it is frequently thirty to forty per cent below the number on your contract.</p>
+    <div class="prose">
+      <h2>Why pricing in hours changes decisions</h2>
+      <p>Money is abstract; a working afternoon is concrete. Most people hesitate to judge whether a price tag is steep, yet know instantly whether something is worth two and a half days at their desk. Small recurring subscriptions usually look far more expensive once converted into annual working hours, while durable items you use daily for years often look like bargains.</p>
+      <p>For the honest version of this number, run the <a href="/">true hourly wage calculator</a> first with the take-home toggle switched on — your result carries over here automatically when your currency matches.</p>
+    </div>
 
-    <h2>Getting the rate right</h2>
-    <p>Use take-home pay. You cannot buy anything with gross pay, so dividing a price by your gross hourly rate quietly understates the hours by however much tax, National Insurance and pension take — typically a quarter or more of the difference.</p>
-    <p>This page does not attempt to model your tax position, because doing that properly needs your code, your band, your pension arrangement and your student loan plan. It is simpler and more accurate for you to take the net figure from your own payslip: divide your actual monthly take-home by the hours you actually gave the job that month.</p>
-    <p>If you have run the true hourly wage calculator, its result is carried over here automatically as a starting point. That figure is gross, so scaling it down by your effective tax rate gets you close to the honest number.</p>
-
-    <h2>Frequently asked questions</h2>
-    <div class="faq">
+    <section aria-labelledby="faq-heading">
+      <h2 id="faq-heading">Frequently asked questions</h2>
+      <div class="faq">
       <details>
         <summary>How do I work out what something costs in hours of work?</summary>
-        <p>Divide the price by your hourly rate. A £60 purchase against a rate of £12 an hour costs five hours of work. Using your true hourly wage rather than your contracted rate gives a more honest answer, because it counts the commute and unpaid breaks the job also takes from you.</p>
+        <p>Divide the price by your hourly rate. Using your true take-home hourly rate (after unpaid commuting, breaks, and tax) gives the most honest figure because purchases come out of post-tax pay.</p>
       </details>
       <details>
-        <summary>Should I use my gross or net hourly rate?</summary>
-        <p>Net, if you want the figure that reflects reality. You buy things with take-home pay, not gross pay, so dividing a price by your gross rate understates the hours considerably — often by a quarter or more. The calculator does not know your tax position, so enter a net rate yourself if that is the comparison you want.</p>
+        <summary>Why include a monthly and weekly subscription toggle?</summary>
+        <p>Recurring charges hide their real cost in small instalments. Switching Frequency to Monthly multiplies by 12 automatically so you can see how many full working days a year a subscription quietly consumes.</p>
       </details>
       <details>
-        <summary>Why price things in hours rather than money?</summary>
-        <p>Money is abstract and hours are not. Most people have a poor intuition for whether £400 is a lot, but a very clear intuition about whether something is worth two and a half working days. The conversion tends to make small recurring costs look worse and one-off purchases of durable things look better than the price alone suggests.</p>
+        <summary>Does my hourly rate carry over safely if I switch currency?</summary>
+        <p>Yes. Your saved profile stores both the rate and its currency code, so switching from GBP to USD or INR will never accidentally reuse a pounds figure under a different currency symbol.</p>
       </details>
-      <details>
-        <summary>Does this account for a subscription or repeat purchase?</summary>
-        <p>Enter the annual total rather than the monthly price and the answer becomes far more revealing. A subscription at £12 a month is £144 a year, which on a modest rate is well over a full working day every year, repeating indefinitely for as long as you keep paying it.</p>
-      </details>
-    </div>
+      </div>
+    </section>
   </div>
 </main>
 
 <footer class="site-footer">
   <div class="wrap">
-    <p><strong>Method.</strong> Time to earn is the price divided by the hourly rate you enter. Working days and weeks use the day and week lengths you specify. The share of monthly pay treats a month as the annual figure divided by twelve. Estimates only, not financial advice.</p>
-    <p>Last reviewed September 2026 · Version 2.0 · <a href="/calculators/">All calculators</a></p>
+    <div class="footer-grid">
+      <div>
+        <p><strong>Method &amp; privacy.</strong> Every calculation runs locally in your browser with zero tracking cookies and zero server storage. Share links encode values inside the URL <code>#hash</code> fragment, which browsers never send to servers. Figures are estimates to inform your own thinking, not tax, legal, or financial advice.</p>
+      </div>
+      <div>
+        <p><strong>Reference data &amp; machine docs:</strong></p>
+        <ul>
+          <li><a href="https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/employmentandemployeetypes/articles/timetraveltrendsinengland/2013to2022" rel="noopener">UK ONS commuting trends</a> · <a href="https://www.gov.uk/holiday-entitlement-rights" rel="noopener">GOV.UK holiday rights</a></li>
+          <li><a href="https://www.census.gov/topics/employment/commuting.html" rel="noopener">US Census commuting data</a> · <a href="https://www.bls.gov/tus/" rel="noopener">BLS Time Use Survey</a></li>
+          <li><a href="/llms.txt">llms.txt</a> · <a href="/llms-full.txt">Full methodology (plain text)</a> · <a href="/calculators/">All calculators</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-meta">
+      <span>My Actual Rate · Version 3.0 · Last reviewed December 2026</span>
+      <span>100% client-side · Zero external CDNs</span>
+    </div>
   </div>
 </footer>
 
-<script src="/assets/site.js"></script>
-<script>
-(function () {
-  'use strict';
-  var form = document.getElementById('calc');
-  var result = document.getElementById('result');
-  var error = document.getElementById('error');
-
-  try {
-    var stored = localStorage.getItem('mar.actualRate');
-    if (stored && isFinite(Number(stored)) && Number(stored) > 0) {
-      document.getElementById('rate').value = Number(stored).toFixed(2);
-      document.getElementById('hint-rate').textContent =
-        'Carried over from your true hourly wage result. It is a gross figure — lower it for take-home.';
-    }
-  } catch (e) { /* storage blocked; the default stands */ }
-
-  function fail(msg) {
-    error.textContent = msg;
-    error.hidden = false;
-    result.hidden = true;
-  }
-
-  function compute() {
-    var rate = MAR.val('rate');
-    var price = MAR.val('price');
-    var hoursDay = MAR.val('hours-day');
-    var hoursWeek = MAR.val('hours-week');
-
-    if (!(rate > 0)) { return fail('Enter your hourly rate.'); }
-    if (!(price >= 0)) { return fail('Enter a price.'); }
-    if (!(hoursDay > 0)) { return fail('Enter how many hours are in your working day.'); }
-    if (!(hoursWeek > 0)) { return fail('Enter how many hours are in your working week.'); }
-
-    var hours = price / rate;
-    var monthlyPay = rate * hoursWeek * 52 / 12;
-
-    error.hidden = true;
-    result.hidden = false;
-
-    document.getElementById('out-time').textContent = MAR.hoursMins(hours);
-    document.getElementById('out-time-label').innerHTML =
-      'of work to pay for <strong>' + MAR.money(price, true) + '</strong>';
-
-    document.getElementById('out-hours').textContent = MAR.num(hours, 1);
-    document.getElementById('out-days').textContent = MAR.num(hours / hoursDay, 1);
-    document.getElementById('out-weeks').textContent = MAR.num(hours / hoursWeek, 2);
-    document.getElementById('out-share').textContent =
-      monthlyPay > 0 ? MAR.num(price / monthlyPay * 100, 1) + '%' : '—';
-
-    var scale = [3.5, 15, 50, 100, 500, 1000, 5000];
-    var html = '';
-    for (var i = 0; i < scale.length; i++) {
-      html += '<tr><td>' + MAR.money(scale[i], true) + '</td><td>' +
-        MAR.hoursMins(scale[i] / rate) + '</td></tr>';
-    }
-    document.getElementById('scale').innerHTML = html;
-
-    document.getElementById('out-summary').textContent =
-      'At ' + MAR.money(rate, true) + ' an hour, ' + MAR.money(price, true) + ' costs you ' +
-      MAR.num(hours, 1) + ' hours — ' + MAR.num(hours / hoursDay, 1) +
-      ' working days, or ' + MAR.num(price / monthlyPay * 100, 1) + '% of a month’s gross pay.';
-  }
-
-  form.addEventListener('submit', function (ev) { ev.preventDefault(); compute(); });
-  document.addEventListener('mar:currency', function () {
-    if (!result.hidden) { compute(); }
-  });
-}());
-</script>
+<script src="/assets/calc.js" defer></script>
+<script src="/assets/site.js" defer></script>
+<script src="/assets/pages/work-hours-cost.js" defer></script>
 </body>
 </html>

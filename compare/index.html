@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Job Offer &amp; Remote Work Comparison Calculator | My Actual Rate</title>
+<meta name="description" content="Compare two job offers — or office vs hybrid vs remote — by true hourly wage, unpaid commuting hours, and annual travel cost. Find which role genuinely pays more.">
+<link rel="canonical" href="https://myactualrate.com/compare/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="alternate" type="text/plain" title="LLMs Methodology Guide" href="/llms.txt">
+<meta property="og:title" content="Job Offer &amp; Remote Work Comparison Calculator | My Actual Rate">
+<meta property="og:description" content="Compare two job offers or remote vs office head-to-head on true hourly wage, unpaid hours, and commute cost.">
+<meta property="og:url" content="https://myactualrate.com/compare/">
+<meta property="og:image" content="https://myactualrate.com/og-image.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="My Actual Rate">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Job Offer &amp; Remote Work Comparison Calculator | My Actual Rate">
+<meta name="twitter:description" content="Compare two job offers or remote vs office head-to-head on true hourly wage, unpaid hours, and commute cost.">
+<meta name="twitter:image" content="https://myactualrate.com/og-image.png">
+<link rel="stylesheet" href="/assets/styles.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Job Offer & WFH Comparison Calculator",
+  "url": "https://myactualrate.com/compare/",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Any",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "GBP"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "My Actual Rate",
+      "item": "https://myactualrate.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Calculators",
+      "item": "https://myactualrate.com/calculators/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Compare jobs",
+      "item": "https://myactualrate.com/compare/"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Can a lower-paying remote job really beat a higher-paying office job?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, frequently. Once you subtract daily commuting cash (paid out of post-tax income) and divide by total committed hours including travel and prep, a role paying 10% less with zero commute often produces a higher actual hourly rate and hundreds of reclaimed hours a year."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How should I compare different weekly hours between two offers?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Enter each role’s exact contracted weekly hours (for example, 37.5 vs 40). A 40-hour job needs roughly 6.7% more annual salary just to keep the same stated hourly rate as a 37.5-hour job, before commuting is even counted."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What if the higher salary puts me in a higher tax bracket?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Toggle on the take-home tax estimate as a quick baseline, and remember that any extra salary above a threshold is taxed at your marginal rate while commuting costs are paid in full from take-home cash — which makes long commutes even more expensive at higher incomes."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to calculator</a>
+
+<header class="site-header">
+  <div class="wrap header-bar">
+    <a class="brand" href="/">
+      <svg class="brand-mark" viewBox="0 0 64 64" width="24" height="24" aria-hidden="true">
+        <rect width="64" height="64" rx="14" fill="#0f1720"/>
+        <circle cx="32" cy="32" r="21" fill="none" stroke="#52bad0" stroke-width="4"/>
+        <path d="M32 18v14l10 6" fill="none" stroke="#edf1f5" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M32 11a21 21 0 0 1 18.2 10.5" fill="none" stroke="#f07a72" stroke-width="4.5" stroke-linecap="round"/>
+      </svg>
+      <span>My Actual <em class="brand-accent">Rate</em></span>
+    </a>
+
+    <div class="nav-cluster">
+      <nav class="site-nav" aria-label="Primary">
+        <a class="hide-sm" href="/">True wage</a>
+        <a href="/compare/">Compare</a>
+        <a class="hide-xs" href="/work-hours-cost/">Cost in hours</a>
+        <details class="nav-more">
+          <summary>Tools ▾</summary>
+          <div class="nav-menu" role="menu">
+            <a href="/">True hourly wage</a>
+            <a href="/compare/">Compare jobs &amp; WFH</a>
+            <a href="/work-hours-cost/">Cost in work hours</a>
+            <a href="/commute-cost/">Commute cost</a>
+            <div class="menu-sep"></div>
+            <a href="/hourly-to-salary/">Hourly &amp; salary</a>
+            <a href="/pro-rata-salary/">Pro rata salary</a>
+            <a href="/overtime-pay/">Overtime pay</a>
+            <a href="/pay-rise/">Pay rise &amp; inflation</a>
+            <div class="menu-sep"></div>
+            <a href="/calculators/">All 8 calculators</a>
+          </div>
+        </details>
+      </nav>
+      <button type="button" class="theme-btn" id="theme-toggle" aria-pressed="false" aria-label="Toggle light or dark theme">
+        <span class="theme-icon" id="theme-icon" aria-hidden="true">☾</span>
+        <span class="theme-text" id="theme-text">Dark</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <p class="crumbs"><a href="/">True hourly wage</a> / <a href="/calculators/">Calculators</a> / Compare jobs</p>
+    <span class="eyebrow">Side-by-side comparison</span>
+    <h1>Compare job offers or WFH</h1>
+    <p class="standfirst">A higher salary with a longer commute often pays less per real hour than a closer or remote role. Put two options side by side and see the honest winner.</p>
+
+    <div class="verdict-banner is-winner" id="verdict-banner" aria-live="polite">
+      <div class="result-kicker">Side-by-side verdict</div>
+      <div class="verdict-headline" id="verdict-headline">—</div>
+      <p class="note mt-xs" id="verdict-detail"></p>
+      <div id="compare-bars" class="mt-sm"></div>
+    </div>
+
+    <form class="calc" id="calc" novalidate>
+      <div class="card mb-md">
+        <div class="preset-row" role="group" aria-label="Comparison presets">
+          <button type="button" class="chip active" data-scenario="offer">Higher salary, longer commute</button>
+          <button type="button" class="chip" data-scenario="wfh-cut">Office vs Remote (−10% pay)</button>
+          <button type="button" class="chip" data-scenario="hybrid">5 days office vs 2 days hybrid</button>
+        </div>
+
+        <div class="grid">
+          <div class="field">
+            <label for="currency">Currency &amp; region</label>
+            <select id="currency"></select>
+          </div>
+          <div class="field">
+            <label for="worked-weeks">Worked weeks / year</label>
+            <input type="number" id="worked-weeks" step="1" min="1" max="52" value="46" inputmode="numeric">
+          </div>
+        </div>
+
+        <div class="toggle-box">
+          <label class="toggle-head">
+            <span class="toggle-title">
+              <input type="checkbox" id="include-tax">
+              Compare estimated take-home after tax
+            </span>
+            <span class="toggle-sub">Optional</span>
+          </label>
+          <div class="toggle-body" id="panel-tax" hidden>
+            <div class="field">
+              <label for="tax-rate">Effective deductions rate: <strong class="mono" id="tax-rate-out">22%</strong></label>
+              <input type="range" id="tax-rate" min="0" max="60" step="1" value="22">
+              <span class="hint">Applied to both options (<span data-tax-label>tax and deductions</span>). Commute costs come off after tax.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="compare-grid">
+        <div class="card">
+          <div class="offer-head">
+            <input type="text" id="a-name" class="offer-name-input" value="Closer job (current)" aria-label="Option A name">
+            <span class="offer-badge" id="badge-a">Option A</span>
+          </div>
+          <div class="grid-2">
+            <div class="field">
+              <label for="a-salary">Annual gross salary</label>
+              <div class="affix"><span class="sym" data-sym>£</span><input type="number" id="a-salary" step="500" min="0" value="32000" inputmode="decimal"></div>
+            </div>
+            <div class="field">
+              <label for="a-hours">Paid hours / week</label>
+              <input type="number" id="a-hours" step="0.5" min="0.5" max="168" value="37.5" inputmode="decimal">
+            </div>
+            <div class="field">
+              <label for="a-wdays">Working days / week</label>
+              <input type="number" id="a-wdays" step="0.5" min="0.5" max="7" value="5" inputmode="decimal">
+            </div>
+            <div class="field">
+              <label for="a-cdays">Commute days / week</label>
+              <input type="number" id="a-cdays" step="0.5" min="0" max="7" value="3" inputmode="decimal">
+            </div>
+            <div class="field">
+              <label for="a-commute">Commute round trip (min)</label>
+              <input type="number" id="a-commute" step="1" min="0" max="720" value="35" inputmode="numeric">
+            </div>
+            <div class="field">
+              <label for="a-cost">Travel cost / commute day</label>
+              <div class="affix"><span class="sym" data-sym>£</span><input type="number" id="a-cost" step="0.5" min="0" value="6" inputmode="decimal"></div>
+            </div>
+            <div class="field">
+              <label for="a-lunch">Unpaid break / day (min)</label>
+              <input type="number" id="a-lunch" step="1" min="0" max="360" value="30" inputmode="numeric">
+            </div>
+            <div class="field">
+              <label for="a-prep">Prep / day (min)</label>
+              <input type="number" id="a-prep" step="1" min="0" max="360" value="15" inputmode="numeric">
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="offer-head">
+            <input type="text" id="b-name" class="offer-name-input" value="Higher-paying offer" aria-label="Option B name">
+            <span class="offer-badge" id="badge-b">Option B</span>
+          </div>
+          <div class="grid-2">
+            <div class="field">
+              <label for="b-salary">Annual gross salary</label>
+              <div class="affix"><span class="sym" data-sym>£</span><input type="number" id="b-salary" step="500" min="0" value="36000" inputmode="decimal"></div>
+            </div>
+            <div class="field">
+              <label for="b-hours">Paid hours / week</label>
+              <input type="number" id="b-hours" step="0.5" min="0.5" max="168" value="37.5" inputmode="decimal">
+            </div>
+            <div class="field">
+              <label for="b-wdays">Working days / week</label>
+              <input type="number" id="b-wdays" step="0.5" min="0.5" max="7" value="5" inputmode="decimal">
+            </div>
+            <div class="field">
+              <label for="b-cdays">Commute days / week</label>
+              <input type="number" id="b-cdays" step="0.5" min="0" max="7" value="5" inputmode="decimal">
+            </div>
+            <div class="field">
+              <label for="b-commute">Commute round trip (min)</label>
+              <input type="number" id="b-commute" step="1" min="0" max="720" value="95" inputmode="numeric">
+            </div>
+            <div class="field">
+              <label for="b-cost">Travel cost / commute day</label>
+              <div class="affix"><span class="sym" data-sym>£</span><input type="number" id="b-cost" step="0.5" min="0" value="14" inputmode="decimal"></div>
+            </div>
+            <div class="field">
+              <label for="b-lunch">Unpaid break / day (min)</label>
+              <input type="number" id="b-lunch" step="1" min="0" max="360" value="30" inputmode="numeric">
+            </div>
+            <div class="field">
+              <label for="b-prep">Prep / day (min)</label>
+              <input type="number" id="b-prep" step="1" min="0" max="360" value="25" inputmode="numeric">
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <p class="error" id="error" hidden role="alert"></p>
+    </form>
+
+    <section class="card mb-lg">
+      <div class="table-scroll">
+        <table>
+          <caption>Head-to-head annual &amp; hourly comparison</caption>
+          <thead>
+            <tr>
+              <th scope="col">Metric</th>
+              <th scope="col" id="th-a">Option A</th>
+              <th scope="col" id="th-b">Option B</th>
+              <th scope="col">B vs A</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Annual gross salary</td><td id="c-gross-a">—</td><td id="c-gross-b">—</td><td id="c-gross-d">—</td></tr>
+            <tr><td>Stated contract rate</td><td id="c-stated-a">—</td><td id="c-stated-b">—</td><td id="c-stated-d">—</td></tr>
+            <tr><td>Unpaid hours / year</td><td id="c-unpaid-a">—</td><td id="c-unpaid-b">—</td><td id="c-unpaid-d">—</td></tr>
+            <tr><td>Direct travel cash / year</td><td id="c-cost-a">—</td><td id="c-cost-b">—</td><td id="c-cost-d">—</td></tr>
+            <tr><td>Annual pay after travel costs</td><td id="c-net-a">—</td><td id="c-net-b">—</td><td id="c-net-d">—</td></tr>
+            <tr><td><strong>Actual hourly rate</strong></td><td><strong id="c-actual-a">—</strong></td><td><strong id="c-actual-b">—</strong></td><td><strong id="c-actual-d">—</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="actions">
+        <button type="button" class="btn" id="btn-share-link">Copy private comparison link</button>
+      </div>
+      <div class="status-toast" id="share-toast" role="status" aria-live="polite"></div>
+    </section>
+
+    <div class="prose">
+      <h2>How to judge a pay rise tied to a return to the office</h2>
+      <p>Employers rarely quote the true cost of extra office days. Adding three commuting days a week at 90 minutes round trip and 12 in daily travel costs removes over 200 hours of your life and more than 1,600 in after-tax cash every year — which often takes a 4,000+ gross salary jump just to break even on your actual hourly rate.</p>
+      <p>Run the exact numbers above before accepting a promotion, switching employers, or negotiating hybrid days. If you want to share the comparison with a partner or friend, click <strong>Copy private comparison link</strong> — all figures stay inside the URL fragment and never touch our server.</p>
+    </div>
+
+    <section aria-labelledby="faq-heading">
+      <h2 id="faq-heading">Frequently asked questions</h2>
+      <div class="faq">
+      <details>
+        <summary>Can a lower-paying remote job really beat a higher-paying office job?</summary>
+        <p>Yes, frequently. Once you subtract daily commuting cash (paid out of post-tax income) and divide by total committed hours including travel and prep, a role paying 10% less with zero commute often produces a higher actual hourly rate and hundreds of reclaimed hours a year.</p>
+      </details>
+      <details>
+        <summary>How should I compare different weekly hours between two offers?</summary>
+        <p>Enter each role’s exact contracted weekly hours (for example, 37.5 vs 40). A 40-hour job needs roughly 6.7% more annual salary just to keep the same stated hourly rate as a 37.5-hour job, before commuting is even counted.</p>
+      </details>
+      <details>
+        <summary>What if the higher salary puts me in a higher tax bracket?</summary>
+        <p>Toggle on the take-home tax estimate as a quick baseline, and remember that any extra salary above a threshold is taxed at your marginal rate while commuting costs are paid in full from take-home cash — which makes long commutes even more expensive at higher incomes.</p>
+      </details>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <p><strong>Method &amp; privacy.</strong> Every calculation runs locally in your browser with zero tracking cookies and zero server storage. Share links encode values inside the URL <code>#hash</code> fragment, which browsers never send to servers. Figures are estimates to inform your own thinking, not tax, legal, or financial advice.</p>
+      </div>
+      <div>
+        <p><strong>Reference data &amp; machine docs:</strong></p>
+        <ul>
+          <li><a href="https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/employmentandemployeetypes/articles/timetraveltrendsinengland/2013to2022" rel="noopener">UK ONS commuting trends</a> · <a href="https://www.gov.uk/holiday-entitlement-rights" rel="noopener">GOV.UK holiday rights</a></li>
+          <li><a href="https://www.census.gov/topics/employment/commuting.html" rel="noopener">US Census commuting data</a> · <a href="https://www.bls.gov/tus/" rel="noopener">BLS Time Use Survey</a></li>
+          <li><a href="/llms.txt">llms.txt</a> · <a href="/llms-full.txt">Full methodology (plain text)</a> · <a href="/calculators/">All calculators</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-meta">
+      <span>My Actual Rate · Version 3.0 · Last reviewed December 2026</span>
+      <span>100% client-side · Zero external CDNs</span>
+    </div>
+  </div>
+</footer>
+
+<script src="/assets/calc.js" defer></script>
+<script src="/assets/site.js" defer></script>
+<script src="/assets/pages/compare.js" defer></script>
+</body>
+</html>
