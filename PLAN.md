@@ -2,7 +2,7 @@
 
 Live at **https://myactualrate.com** (Cloudflare Pages, deployed directly from `https://github.com/ryanjohnfrancis/myactualrate`, domain renewed through `2027-11-28`).
 
-Last updated: **2026-12-29**.
+Last updated: **2027-01-01**.
 
 ---
 
@@ -40,7 +40,8 @@ Give working people an instant, honest, 100% private calculation of what their j
 ### 2. Architecture, Security & Discovery
 - **Single-source static build (`scripts/build.mjs` + `src/pages.mjs`):** Eliminates all duplicated HTML chrome and outputs directly to the repo root so Cloudflare Pages deploys straight from `main` with zero dashboard changes.
 - **Shared pure calculation engine (`src/calc.js` → `assets/calc.js`):** Runs identically in browsers and Node's built-in test runner (`node --test`).
-- **Strict CSP (`_headers`):** `script-src 'self'; style-src 'self'`, zero inline executable scripts, zero inline `style=` attributes, zero `innerHTML` with dynamic data.
+- **Strict CSP (`_headers`):** `script-src 'self' https://static.cloudflareinsights.com; style-src 'self'; connect-src 'self' https://cloudflareinsights.com`, zero inline executable scripts, zero inline `style=` attributes, zero `innerHTML` with dynamic data.
+- **Analytics:** Cloudflare Web Analytics enabled via Cloudflare Pages automatic injection (`2027-01-01`) — privacy-first, zero cookies.
 - **AI & Search Discovery:** `/llms.txt`, `/llms-full.txt`, HTTP `Link:` discovery headers on `/`, `WebApplication` + `BreadcrumbList` + `WebSite` + `FAQPage` JSON-LD, updated `sitemap.xml`, `robots.txt`, and IndexNow verification key (`mar30a8c7e2f4b1d9065a3c8e1f2d4b7a9.txt`).
 
 ---
@@ -49,4 +50,4 @@ Give working people an instant, honest, 100% private calculation of what their j
 
 - Build + test: `npm run check` (`node scripts/build.mjs && node --test test/*.test.mjs`)
 - Deploy: Push to `origin main` (Cloudflare Pages auto-deploys from GitHub `ryanjohnfrancis/myactualrate`)
-- Optional analytics: Enable Cloudflare Web Analytics in Cloudflare Dashboard → Pages → `myactualrate` (zero code snippet needed when enabled via Cloudflare's automatic Pages integration).
+- Analytics: Cloudflare Web Analytics enabled on the `myactualrate` Pages project (injected automatically by Cloudflare on deploy).
